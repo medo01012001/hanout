@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حانوت المهدي</title>
+<meta name="description" content="كاع الألعاب والتطبيقات والمواقع لي قاد المهدي وهبي، فبلاصة وحدة.">
+<meta name="author" content="المهدي وهبي">
+<meta name="theme-color" content="#c9252b">
+<link rel="icon" type="image/svg+xml" href="icons/hanout.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* الفكرة: حانوت ديال الحومة، والسلعة لي فالرفوف هي التطبيقات */
+:root{color-scheme:light dark;
+--wall:light-dark(#ffc83a,#1d2858);
+--wall2:light-dark(#f2b21c,#161f48);
+--bg:light-dark(#ffffff,#10152e);
+--ink:light-dark(#1d1a2b,#f1f0f7);
+--soft:light-dark(#4a4659,#c3c3d6);
+--line:light-dark(#e3e0ea,#2c3460);
+--red:#c9252b;
+--tag:light-dark(#ffe08a,#ffd05a);
+--in:#0e3f43;
+--in2:#0a3033;
+--wood:#c27a3c;
+--wood2:#8d5120;
+--pave:light-dark(#b9b4c4,#2a3054)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;margin:0;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid #2b7bff;outline-offset:3px;border-radius:8px}
+
+/* الواجهة */
+.street{background:var(--wall);padding:24px 16px 0;position:relative}
+.street::after{content:"";position:absolute;inset:auto 0 0;height:44px;background:var(--pave)}
+.shop{position:relative;z-index:1;width:min(920px,100%);margin:auto}
+.sign{text-align:center;padding-bottom:18px}
+.sign h1{font-size:clamp(46px,7vw,72px);color:light-dark(#a3161c,#ffd05a);line-height:1.1}
+.sign p{margin:2px 0 0;font-weight:500;font-size:17px}
+.awning{display:block;width:calc(100% + 24px);margin:0 -12px;height:62px;position:relative;z-index:2}
+.inside{background:linear-gradient(var(--in2),var(--in) 90px);border:solid var(--wood2);border-width:0 12px;margin-top:-18px;padding:34px 0 0}
+.shelves{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.shelves li{display:flex}
+.good{flex:1;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff}
+.good img{width:min(82px,74%);height:auto;aspect-ratio:1;border-radius:20%;margin:10px 0 0;transition:transform .18s;transform-origin:bottom}
+.good:hover img,.good:focus-visible img{transform:translateY(-5px) scale(1.07)}
+.good:active img{transform:scale(.97)}
+.good span{align-self:stretch;margin:0 -.5px;flex:1;display:grid;place-items:center;text-align:center;background:var(--wood);border-top:4px solid #e2a468;border-bottom:5px solid var(--wood2);color:#231002;font-weight:600;font-size:14px;line-height:1.25;padding:4px 3px;min-height:40px}
+.shelves .tea{grid-column:span 7}
+.tea svg{width:100%;height:58px;margin-top:10px;display:block}
+.counter{height:44px;background:var(--red);margin:0 -24px;border-top:8px solid #f3ece0;position:relative}
+.side{position:absolute;bottom:14px;z-index:2;width:170px;display:none}
+.side.r{right:calc(50% - 650px)}
+.side.l{left:calc(50% - 650px)}
+@media(min-width:1300px){.side{display:block}}
+
+/* التفاصيل */
+main{width:min(1240px,100%);margin:auto;padding:0 24px 40px}
+section{padding-top:48px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-bottom:12px;border-bottom:8px solid var(--wood);box-shadow:0 4px var(--wood2)}
+.head h2{font-size:38px}
+.head p{margin:0;color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;padding-top:34px}
+.item{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px;align-content:start}
+.item>img{width:76px;height:76px;border-radius:20%;transition:transform .18s}
+.item:hover>img{transform:scale(1.07) rotate(-2deg)}
+.item h3{font-size:25px}
+.item h3 a{text-decoration:none}
+.item h3 a::after{content:"";position:absolute;inset:-12px;border-radius:14px}
+.item h3 a:focus-visible{outline:0}
+.item h3 a:focus-visible::after{outline:3px solid #2b7bff}
+.item:hover h3 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+time{display:inline-block;background:var(--tag);color:#3a2500;font-size:14px;font-weight:500;line-height:1.5;padding:2px 12px 2px 20px;margin-top:6px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-right:20px;padding-left:12px}
+.item p{margin:10px 0 0;color:var(--soft)}
+.item .more{position:relative;z-index:1;color:var(--ink);font-weight:500;text-underline-offset:4px}
+footer{background:var(--red);color:#fff;text-align:center;padding:26px 16px}
+footer p{margin:0}
+@media(max-width:1000px){.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 28px}}
+@media(max-width:640px){
+.street{padding:14px 10px 0}
+.sign{padding-bottom:12px}
+.sign p{font-size:15px;line-height:1.55}
+.awning{width:calc(100% + 12px);margin:0 -6px;height:50px}
+.inside{border-width:0 6px;padding-top:24px}
+.shelves{grid-template-columns:repeat(4,minmax(0,1fr))}
+.good img{width:min(64px,76%);margin-top:8px}
+.good span{font-size:13px;min-height:38px;padding:2px}
+.shelves .tea{grid-column:span 3;flex-direction:column;justify-content:flex-end}
+.tea svg{margin-top:8px}
+.tea i{height:38px;background:var(--wood);border-top:4px solid #e2a468;border-bottom:5px solid var(--wood2)}
+.counter{margin:0 -6px;height:34px}
+main{padding:0 18px 32px}
+.list{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="street">
+  <div class="shop">
+    <div class="sign">
+      <h1>حانوت المهدي</h1>
+      <p>كاع الألعاب والتطبيقات لي قاديت. ورك على أي سلعة وغادي تدخل ليها نيشان.</p>
+    </div>
+    <svg class="awning" viewBox="0 0 960 62" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <nav class="inside" aria-label="السلعة كاملة">
+      <ul class="shelves" id="shelves"></ul>
+    </nav>
+    <div class="counter"></div>
+  </div>
+  <!-- قراعي البوطا -->
+  <svg class="side r" viewBox="0 0 170 190" aria-hidden="true">
+    <ellipse cx="85" cy="180" rx="84" ry="9" fill="#000" opacity=".22"/>
+    <g id="gas"><path d="M36 22h30v16H36z" fill="none" stroke="#7a3200" stroke-width="6"/><rect x="46" y="26" width="10" height="16" fill="#c9c9d2"/><path d="M10 72q0-32 41-34 41 2 41 34v94q0 14-14 14H24q-14 0-14-14z" fill="#ef7b1a"/><path d="M66 40q26 6 26 32v94q0 14-14 14H62q14 0 14-14V72q0-22-10-32z" fill="#c95b08"/><path d="M10 104h82v7H10z" fill="#c95b08"/><path d="M22 70q2-16 16-20" stroke="#ffc08a" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(96 84) scale(.72 .53)"><path d="M36 22h30v16H36z" fill="none" stroke="#123a7d" stroke-width="7"/><path d="M10 72q0-32 41-34 41 2 41 34v94q0 14-14 14H24q-14 0-14-14z" fill="#2f78d6"/><path d="M66 40q26 6 26 32v94q0 14-14 14H62q14 0 14-14V72q0-22-10-32z" fill="#1c56a6"/><path d="M22 70q2-16 16-20" stroke="#a9ceff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+  </svg>
+  <!-- صندوق الليمون -->
+  <svg class="side l" viewBox="0 0 170 190" aria-hidden="true" id="crate"></svg>
+</header>
+
+<main id="main"></main>
+<footer><p>تصميم وتطوير: المهدي وهبي</p></footer>
+
+<script>
+{
+/* باش تزيد شي حاجة جديدة: زيد سطر هنا، وحط الأيقونة فـ icons.
+   n السمية، s سمية قصيرة للرف، i الأيقونة، u الرابط، d أول مرة تقادات، t الفقرة، m رابط إضافي */
+const G='https://medo01012001.github.io/';
+const SHELVES=[
+{h:'الألعاب',p:'شي تلعبو بوحدك، وشي مع صحابك.',items:[
+{n:'رياض الساعة الواقفة',s:'الساعة الواقفة',i:'saa.svg',u:G+'saa-waqfa/',d:'2026-12-03',t:'قصة تفاعلية على جريمة فرياض ففاس. نتا لي كتختار شنو يوقع، وعلى حساب اختياراتك كتوصل لواحدة من ثمانية ديال النهايات. فيها سبعة فصول.'},
+{n:'تيران',i:'tiran.svg',u:G+'tiran/',d:'2026-12-02',t:'كورة 5 ضد 5 أونلاين، مشوفة من الفوق. قاد روم وصيفط الكود لصحابك، ولي ناقص كيلعب فبلاصتو الذكاء الاصطناعي. خدامة فالتيليفون والحاسوب.'},
+{n:'لمّة',i:'lamma.svg',u:G+'lamma/',d:'2026-11-26',t:'14 لعبة جماعية للعائلة والصحاب: رسم وتخمين، أسئلة، البراني، كذبة ولا حقيقة وغيرهم. كل واحد كيدخل من التيليفون ديالو، بلا حساب.'},
+{n:'فرسان الأطلس',i:'atlas.webp',u:G+'atlas-knights/',d:'2026-11-25',t:'مغامرة قتال الأبطال ديالها هما الحروف العربية. كتبدا بالألف وكتدوز على 28 بلاد، وفكل بلاد كتفك حرف جديد من جيش الظلام.'},
+{n:'مطبخ المغرب',i:'kitchen.svg',u:G+'moroccan-kitchen/',d:'2026-11-24',t:'نتا الشاف: الكليان كيطلب بصوتو، ونتا كتجمع العناصر وكطيب قبل ما يسالي الصبر ديالو. كتبدا من طنجة وكتهبط مدينة بمدينة حتى للكويرة.'},
+{n:'Hoppo',i:'hoppo.svg',u:G+'hoppo/',d:'2026-11-23',t:'لعبة نقيز فيها 5 عوالم وبوسات ومراحل سرية. كيلعبوها حتى لـ4 ديال الناس، وفيها حتى صانع المراحل باش تقاد ديالك.'},
+{n:'Neon Arena',i:'neon.svg',u:'apps/neon-arena.html',d:'2026-11-23',t:'ساحة ديال النيون والعديان جايين من كل جهة. ضرب، هرب بالداش، وبقى حي أكثر وقت ممكن. كتلعب بالكلافيي والماوس ولا بالمانيطة.'},
+{n:'Space Duel',i:'space-duel.svg',u:'apps/space-duel.html',d:'2026-11-23',t:'معركة ديال السفن الفضائية مصاوبة بسكراتش: ضد الكمبيوتر، ضد صاحبك، ولا 2 ضد 2. فيها قلوب ودروع وضرب سريع كتجمعهم وسط اللعب.'},
+{n:'Duel 2 Players',s:'Duel 2',i:'duel.svg',u:'apps/duel-2-players.html',d:'2026-11-23',t:'الجد ديال Space Duel: جوج سفن، زرقا وحمرا، فكلافيي واحد. الأول كيلعب بـWASD وSpace، والثاني بالأسهم و0.'}
+]},
+{h:'التطبيقات والأدوات',p:'حوايج كيقضيو الغراض كل نهار.',items:[
+{n:'حميدة صاحبك',s:'حميدة',i:'hmida.svg',u:'https://claude.ai/artifact/ALqDCKdjRbrL1c2cKDrwRj',d:'2026-11-22',t:'شخصية مغربية كتهضر معاها بالصوت ولا بالكتابة، وكتجاوبك بالدارجة. حميدة مول القهيوة فالمدينة القديمة، والجواب كيجي من Claude.'},
+{n:'أوقات الصلاة',i:'prayer.svg',u:G+'prayer-times/',d:'2026-11-18',t:'أوقات الصلاة على حساب المدينة ديالك، مع عداد للصلاة الجاية وجرس قبل الأذان بـ5 دقايق. وكيفكرك بالذكر وسط النهار.'},
+{n:'20·20·20',i:'eye.svg',u:G+'eye-break-20-20-20/',d:'2026-11-17',t:'كيريح ليك عينيك من الشاشة: كل 20 دقيقة كيصوني باش تشوف شي حاجة بعيدة على 6 ميترو لمدة 20 ثانية، وكيحسب ليك الراحات ديال اليوم.'},
+{n:'محفظتي المالية',s:'محفظتي',i:'mahfadati.webp',u:G+'mahfadati/',d:'2026-11-11',t:'كتقيد فيها المداخيل والمصاريف ديال كل سيمانة، وكتشوف شحال باقي ليك للهدف ديال التوفير. كتنزل فالتيليفون بحال أي تطبيق.'},
+{n:'مكتبتي',i:'mektabati.svg',u:G+'mektabati/',d:'2026-10-19',t:'مكتبة PDF أونلاين: كطلع الكتب ديالك، كتقراهم من أي جهاز، وكتشاركهم مع صحابك. فيها رفوف ومفضلة ومحادثات.'},
+{n:'Neo Time Hub',s:'Time Hub',i:'time-hub.svg',u:'apps/time-hub.html',d:'2026-02-03',t:'ثلاثة ديال الحوايج على الوقت فصفحة وحدة: الساعة فأي مدينة، كرونو، وعد تنازلي. المدن ديال المغرب كاينين فالإقتراحات.'},
+{n:'محول الصور',i:'image-converter.svg',u:'apps/image-converter.html',d:'2025-01-24',t:'كيحول الصور بين WEBP وPNG وJPG. كتختار بزاف ديال الصور فمرة، كتختار الصيغة، وكتيليشارجيهم.'},
+{n:'قصّر الرابط',i:'short-links.svg',u:'apps/short-links.html',d:'2024-09-11',t:'كتحط رابط طويل وكيرجعو ليك قصير وواجد للنسخ. ومعاه أداة أخرى كتقلب أي رابط لرمز QR.',m:['رمز QR','apps/qr.html']},
+{n:'القرآن الكريم',s:'القرآن',i:'koran.webp',u:G+'Koran/',d:'2023-12-14',t:'كتسمع القرآن بأصوات أشهر القراء، مع البث المباشر والتفاسير والراديو. وكتقدر تيليشارجي السور وتسمعهم بلا أنترنيت. تعاود من الصفر فنونبر 2026.'}
+]},
+{h:'المواقع',p:'الخدمة ديالي والناس لي خدمت معاهم.',items:[
+{n:'البورتفوليو',i:'portfolio.svg',u:'sites/portfolio/index.html',d:'2026-10-29',t:'المعرض ديال الخدمة ديالي: ديزاين، فيديو، رسم وتصوير. هادي النسخة الثانية، على شكل مونتاج ديال الفيديو.',m:['النسخة الأولى','sites/portfolio-1/index.html']},
+{n:'رياض الحوت',i:'riad.webp',u:'sites/riad-lhout/index.html',d:'2026-01-29',t:'موقع ديال مطعم الحوت فالقبيبات فالرباط: المنيو، التصاور، الآراء والبلاصة فين جا. مكتوب بالفرنسية والإنجليزية والعربية.'},
+{n:'الروابط ديالي',s:'روابطي',i:'links.webp',u:G+'links/',d:'2025-05-11',t:'صفحة وحدة فيها فين تلقاني: واتساب، بيهانس، إنستغرام، لينكدإن وفيسبوك. تعاودات فنونبر 2026 بخلفية كتحرك.'}
+]}];
+const M=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+const day=d=>{const[y,m,j]=d.split('-').map(Number);return `${j} ${M[m-1]} ${y}`};
+const $=id=>document.getElementById(id);
+const tea=`<li class="tea" aria-hidden="true"><svg viewBox="0 0 200 60" preserveAspectRatio="xMidYMax meet"><path d="M70 60q-12-26 8-36h24q20 10 8 36z" fill="#d7dbe3"/><path d="M96 24h6q20 10 8 36H96z" fill="#a9b0be"/><path d="M78 24q12-16 24 0z" fill="#eef0f5"/><circle cx="90" cy="13" r="4" fill="#d7dbe3"/><path d="M68 46Q52 40 48 20" stroke="#d7dbe3" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M111 32q18-2 14 12-4 8-14 8" stroke="#a9b0be" stroke-width="5" fill="none"/><path d="m140 34 3 26h14l3-26zM168 34l3 26h14l3-26z" fill="#fff" opacity=".35"/><path d="m141 42 2 18h14l2-18zM169 42l2 18h14l2-18z" fill="#c98a1e"/><path d="m8 60 4-22h20l4 22z" fill="#c9252b"/><path d="M10 38q12-22 24 0z" fill="#4fae4a"/></svg><i></i></li>`;
+$('shelves').innerHTML=SHELVES.flatMap(g=>g.items).map(a=>`<li><a class="good" href="${a.u}" target="_blank" rel="noopener"><img src="icons/${a.i}" alt="" width="82" height="82"><span><bdi>${a.s||a.n}</bdi></span></a></li>`).join('')+tea;
+$('main').innerHTML=SHELVES.map(g=>`<section><div class="head"><h2>${g.h}</h2><p>${g.p}</p></div><div class="list">${g.items.map(a=>`<article class="item"><img src="icons/${a.i}" alt="" width="76" height="76" loading="lazy"><div><h3><a href="${a.u}" target="_blank" rel="noopener"><bdi>${a.n}</bdi></a></h3><time datetime="${a.d}">أول مرة: ${day(a.d)}</time><p>${a.t}${a.m?` <a class="more" href="${a.m[1]}" target="_blank" rel="noopener">${a.m[0]}</a>`:''}</p></div></article>`).join('')}</div></section>`).join('');
+/* الباش ديال الحانوت */
+let s='';for(let i=0;i<16;i++){const x=i*60;s+=`<path d="M${x} 0h60v44a30 18 0 0 1-60 0z" fill="${i%2?'#fff':'#d62f35'}"/><path d="M${x} 38h60v6a30 18 0 0 1-60 0z" fill="#000" opacity=".12"/>`}
+document.querySelector('.awning').innerHTML=s;
+/* الليمون */
+let o='<ellipse cx="85" cy="180" rx="84" ry="9" fill="#000" opacity=".22"/>';
+[[4,96],[5,76],[3,58]].reverse().forEach(([n,y])=>{for(let i=0;i<n;i++){const x=85+(i-(n-1)/2)*32;o+=`<circle cx="${x}" cy="${y}" r="18" fill="#f58a1f"/><path d="M${x+6} ${y-17}a18 18 0 0 1-12 34 22 22 0 0 0 12-34z" fill="#d96c0a"/><circle cx="${x-6}" cy="${y-7}" r="3.500" fill="#ffc685"/><path d="M${x} ${y-17}q8-9 14-3-6 6-14 3z" fill="#3f9a42"/>`}});
+o+='<path d="M8 100h154l-8 80H16z" fill="#8d5120"/>';for(let i=0;i<3;i++)o+=`<path d="M${8+i*2.600} ${100+i*27}h${154-i*5.200}l-2 21H${10+i*2.600}z" fill="#d79355"/>`;
+o+='<path d="M24 100h12l3 80H29zM134 100h12l-5 80h-10z" fill="#b97336"/>';
+$('crate').innerHTML=o;
+}
+</script>
+</body>
+</html>

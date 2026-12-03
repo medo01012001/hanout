@@ -1,0 +1,2152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Riad Lhout — Restaurant de poisson à la marocaine · Rabat</title>
+  <meta name="description" content="Riad Lhout (رياض الحوت), restaurant marocain spécialisé dans le poisson et les fruits de mer à Qbibat, Rabat : friture, poisson machwi, tajines de la mer, pastilla, plats beldi. Menu, photos, avis et localisation." />
+  <meta name="theme-color" content="#0B1B45" />
+  <link rel="icon" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Jost:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      /* Couleurs du logo : bleu royal + or + noir, sur fond sable */
+      --night:#0B1B45;
+      --blue:#1C3484;
+      --blue-2:#2A4BB0;
+      --gold:#D4AF6A;
+      --gold-deep:#A9853F;
+      --gold-soft:#F1E2BF;
+      --cream:#FAF5EA;
+      --sand:#F1E6D0;
+      --ink:#1D1A15;
+      --ink-2:#5B544A;
+      --terracotta:#B4532F;
+      --line:rgba(29,26,21,.12);
+
+      --f-title:"Marcellus", Georgia, serif;
+      --f-accent:"Cormorant Garamond", Georgia, serif;
+      --f-body:"Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --f-ar:"Amiri", "Traditional Arabic", serif;
+
+      --radius:14px;
+      --shadow:0 24px 60px -24px rgba(11,27,69,.45);
+      --zellige:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23D4AF6A' stroke-width='1'%3E%3Crect x='26' y='26' width='36' height='36'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='7'/%3E%3Cpath d='M0 0L18.6 18.6M88 0L69.4 18.6M0 88L18.6 69.4M88 88L69.4 69.4M44 0V18.5M44 88V69.5M0 44H18.5M88 44H69.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth; scroll-padding-top:84px}
+    body{
+      margin:0;
+      font-family:var(--f-body);
+      font-size:17px;
+      line-height:1.65;
+      color:var(--ink);
+      background:var(--cream);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    h1,h2,h3,h4{font-family:var(--f-title); font-weight:400; margin:0; line-height:1.15}
+    .container{width:min(1200px, calc(100% - 40px)); margin:0 auto}
+    .ar{font-family:var(--f-ar); direction:rtl}
+
+    /* ---------- Boutons ---------- */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+      padding:.95rem 1.6rem;
+      border-radius:999px;
+      font-weight:600; font-size:.95rem; letter-spacing:.04em;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+      white-space:nowrap;
+    }
+    .btn svg{width:18px; height:18px; flex:none}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-gold{background:var(--gold); color:var(--night)}
+    .btn-gold:hover{background:#E2C283}
+    .btn-ghost{border-color:rgba(212,175,106,.55); color:#fff}
+    .btn-ghost:hover{background:rgba(212,175,106,.12)}
+    .btn-blue{background:var(--blue); color:#fff}
+    .btn-blue:hover{background:var(--blue-2)}
+    .btn-line{border-color:var(--line); color:var(--ink); background:#fff}
+    .btn-line:hover{border-color:var(--gold)}
+
+    /* ---------- Titres de section ---------- */
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:.7rem;
+      font-family:var(--f-accent); font-style:italic; font-weight:600;
+      font-size:1.25rem; color:var(--gold-deep);
+    }
+    .eyebrow::before,.eyebrow::after{content:""; width:28px; height:1px; background:currentColor; opacity:.6}
+    .section-title{font-size:clamp(2rem, 4vw, 3.1rem); margin:.4rem 0 .8rem; color:var(--night)}
+    .section-lead{color:var(--ink-2); max-width:60ch; margin:0}
+    .head-center{text-align:center; display:flex; flex-direction:column; align-items:center; margin-bottom:3rem}
+    .star-divider{display:flex; align-items:center; gap:.9rem; color:var(--gold); margin:1.1rem 0 0}
+    .star-divider span{width:60px; height:1px; background:currentColor; opacity:.7}
+    .star-divider svg{width:18px; height:18px}
+
+    section{padding:6rem 0; position:relative}
+
+    /* ---------- Barre du haut ---------- */
+    .topbar{
+      background:var(--night); color:rgba(255,255,255,.75);
+      font-size:.85rem; border-bottom:1px solid rgba(212,175,106,.18);
+    }
+    .topbar .container{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.5rem 0}
+    .topbar-info{display:flex; gap:1.6rem; flex-wrap:wrap}
+    .topbar-info span{display:inline-flex; align-items:center; gap:.45rem}
+    .topbar svg{width:15px; height:15px; color:var(--gold)}
+    .socials{display:flex; gap:.5rem}
+    .socials a{
+      width:30px; height:30px; display:grid; place-items:center; border-radius:50%;
+      border:1px solid rgba(212,175,106,.35); color:var(--gold);
+      transition:background .2s, color .2s;
+    }
+    .socials a:hover{background:var(--gold); color:var(--night)}
+    .socials svg{width:14px; height:14px}
+    @media (max-width:860px){ .topbar{display:none} }
+
+    /* ---------- En-tête ---------- */
+    header{
+      position:sticky; top:0; z-index:60;
+      background:rgba(250,245,234,.92);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+      transition:box-shadow .3s;
+    }
+    header.scrolled{box-shadow:0 10px 30px -18px rgba(11,27,69,.35)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:1.5rem; height:78px}
+    .brand{display:flex; align-items:center; gap:.85rem}
+    .brand img{width:58px; height:58px; object-fit:contain}
+    .brand-text strong{display:block; white-space:nowrap; font-family:var(--f-title); font-weight:400; font-size:1.35rem; color:var(--night); line-height:1.1}
+    .brand-text span{font-size:.78rem; color:var(--ink-2); letter-spacing:.12em; text-transform:uppercase}
+    .brand-text .ar{font-size:1rem; color:var(--gold-deep); margin-inline-start:.35rem; letter-spacing:0; text-transform:none}
+    .menu-links{display:flex; align-items:center; gap:.3rem; list-style:none; margin:0; padding:0}
+    .menu-links a{
+      display:block; padding:.5rem .7rem; font-weight:500; font-size:.95rem; color:var(--ink);
+      position:relative;
+    }
+    .menu-links a:not(.btn)::after{
+      content:""; position:absolute; left:.85rem; right:.85rem; bottom:.25rem; height:1px;
+      background:var(--gold); transform:scaleX(0); transition:transform .25s ease;
+    }
+    .menu-links a:not(.btn):hover::after{transform:scaleX(1)}
+    .menu-links .btn{margin-inline-start:.6rem; padding:.7rem 1.3rem; display:inline-flex}
+    .menu-links .btn::after{display:none}
+    .menu-links a.btn-blue, .menu-links a.btn-blue:hover{color:#fff}
+    .burger{
+      display:none; width:46px; height:46px; border-radius:50%;
+      border:1px solid var(--line); background:#fff; cursor:pointer;
+      align-items:center; justify-content:center; color:var(--night);
+    }
+    .burger svg{width:22px; height:22px}
+    @media (max-width:960px){
+      .burger{display:inline-flex}
+      .menu-links{
+        position:fixed; inset:78px 0 auto 0;
+        flex-direction:column; align-items:stretch; gap:0;
+        background:var(--cream); padding:1rem 20px 1.6rem;
+        border-bottom:1px solid var(--line);
+        box-shadow:0 30px 40px -30px rgba(0,0,0,.35);
+        transform:translateY(-120%); transition:transform .35s ease;
+        z-index:-1;
+      }
+      .menu-links.open{transform:translateY(0)}
+      .menu-links a{padding:.9rem .2rem; border-bottom:1px solid var(--line); font-size:1.05rem}
+      .menu-links a:not(.btn)::after{display:none}
+      .menu-links .btn{margin:1rem 0 0; border-bottom:0}
+    }
+    @media (max-width:420px){ .brand-text span{display:none} .brand img{width:50px;height:50px} }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      background:var(--night);
+      color:#fff;
+      padding:5rem 0 6.5rem;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background-image:var(--zellige); background-size:88px; opacity:.13;
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:
+        radial-gradient(800px 500px at 85% 40%, rgba(42,75,176,.55), transparent 60%),
+        linear-gradient(90deg, var(--night) 25%, rgba(11,27,69,.6));
+    }
+    .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:4rem; align-items:center}
+    .hero .eyebrow{color:var(--gold)}
+    .hero h1{
+      font-size:clamp(2.6rem, 5.6vw, 4.6rem);
+      margin:1.1rem 0 .5rem;
+      letter-spacing:-.01em;
+    }
+    .hero h1 em{font-family:var(--f-accent); font-weight:500; color:var(--gold); font-style:italic}
+    .hero-ar{text-align:left; font-size:clamp(1.6rem, 3vw, 2.2rem); color:var(--gold-soft); opacity:.9; margin:0 0 1.2rem}
+    .hero p.lead{color:rgba(255,255,255,.78); font-size:1.1rem; max-width:52ch; margin:0 0 2.2rem}
+    .hero-actions{display:flex; gap:.9rem; flex-wrap:wrap}
+    .hero-facts{
+      display:flex; gap:2.4rem; flex-wrap:wrap;
+      margin-top:3rem; padding-top:1.8rem;
+      border-top:1px solid rgba(212,175,106,.22);
+    }
+    .fact strong{display:block; font-family:var(--f-title); font-weight:400; font-size:1.9rem; color:var(--gold); line-height:1}
+    .fact span{font-size:.85rem; color:rgba(255,255,255,.65); letter-spacing:.06em}
+    .fact .stars{color:var(--gold); letter-spacing:.1em; font-size:.9rem}
+
+    .hero-visual{position:relative; justify-self:center; width:min(440px, 100%)}
+    .arch{
+      position:relative; overflow:hidden;
+      border-radius:999px 999px 18px 18px / 46% 46% 18px 18px;
+      background:var(--blue);
+    }
+    .arch img{width:100%; height:100%; object-fit:cover}
+    .hero-arch{
+      aspect-ratio:4/5;
+      outline:1px solid rgba(212,175,106,.6); outline-offset:12px;
+      box-shadow:0 40px 80px -30px rgba(0,0,0,.6);
+    }
+    .hero-arch img{transform:scale(1.36)}
+    .hero-small{
+      position:absolute; left:-18%; bottom:-6%;
+      width:46%; aspect-ratio:1;
+      border-radius:50%; overflow:hidden;
+      border:6px solid var(--night);
+      box-shadow:0 20px 40px -15px rgba(0,0,0,.6);
+    }
+    .hero-small img{width:100%; height:100%; object-fit:cover; transform:scale(1.45)}
+    .hero-badge{
+      position:absolute; right:-6%; top:12%;
+      background:var(--cream); color:var(--night);
+      border-radius:16px; padding:.9rem 1.1rem;
+      box-shadow:0 20px 40px -18px rgba(0,0,0,.55);
+      display:flex; align-items:center; gap:.8rem;
+      font-size:.85rem; line-height:1.3;
+    }
+    .hero-badge b{font-family:var(--f-title); font-weight:400; font-size:1.05rem; display:block}
+    .hero-badge .ic{width:42px; height:42px; border-radius:50%; background:var(--night); color:var(--gold); display:grid; place-items:center}
+    .hero-badge svg{width:22px; height:22px}
+    @media (max-width:960px){
+      .hero{padding:3.5rem 0 5rem}
+      .hero-grid{grid-template-columns:1fr; gap:4rem}
+      .hero-visual{width:min(360px, 78%)}
+      .hero-small{left:-14%}
+      .hero-badge{right:-12%}
+    }
+    @media (max-width:520px){
+      .hero-facts{gap:1.6rem}
+      .hero-badge{right:-8%; top:6%; padding:.7rem .85rem}
+      .hero-actions .btn{flex:1 1 auto}
+    }
+
+    /* ---------- Bandeau défilant ---------- */
+    .ribbon{background:var(--gold); color:var(--night); overflow:hidden; padding:1rem 0; border-block:1px solid var(--gold-deep)}
+    .ribbon-track{display:flex; width:max-content; animation:slide 38s linear infinite}
+    .ribbon-track span{
+      display:inline-flex; align-items:center; gap:1.6rem; padding-inline-end:1.6rem;
+      font-family:var(--f-title); font-size:1.3rem; white-space:nowrap;
+    }
+    .ribbon-track span::after{content:"✦"; font-size:.9rem; color:var(--blue)}
+    @keyframes slide{to{transform:translateX(-50%)}}
+
+    /* ---------- La maison ---------- */
+    .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:5rem; align-items:center}
+    .about-photos{position:relative; padding:0 0 3rem 0}
+    .about-photos .arch{aspect-ratio:4/5; width:78%}
+    .about-photos .arch img{transform:scale(1.36)}
+    .about-photos .ph2{
+      position:absolute; right:0; bottom:0; width:52%; aspect-ratio:1;
+      border-radius:var(--radius); overflow:hidden;
+      border:8px solid var(--cream); box-shadow:var(--shadow);
+    }
+    .about-photos .ph2 img{width:100%; height:100%; object-fit:cover; transform:scale(1.4)}
+    .about-photos .frame{
+      position:absolute; left:-18px; top:-18px; width:78%; aspect-ratio:4/5;
+      border:1px solid var(--gold); z-index:-1;
+      border-radius:999px 999px 18px 18px / 46% 46% 18px 18px;
+    }
+    .about-text p{color:var(--ink-2); margin:0 0 1.1rem}
+    .about-text p.big{font-size:1.2rem; color:var(--ink)}
+    .features{display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:2.2rem}
+    .feature{
+      background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+      padding:1.3rem 1.1rem;
+    }
+    .feature .ic{
+      width:48px; height:48px; border-radius:12px;
+      background:var(--sand); color:var(--blue);
+      display:grid; place-items:center; margin-bottom:.9rem;
+    }
+    .feature .ic svg{width:26px; height:26px}
+    .feature h3{font-size:1.15rem; color:var(--night); margin-bottom:.3rem}
+    .feature p{font-size:.92rem; color:var(--ink-2); margin:0; line-height:1.5}
+    @media (max-width:960px){
+      .about-grid{grid-template-columns:1fr; gap:3.5rem}
+      .about-photos{max-width:480px; margin:0 auto; width:100%}
+    }
+    @media (max-width:640px){ .features{grid-template-columns:1fr} }
+
+    /* ---------- Spécialités ---------- */
+    .specials{background:var(--sand)}
+    .specials::before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:var(--zellige); background-size:88px; opacity:.18;
+      mask-image:linear-gradient(180deg, #000, transparent 40%);
+      -webkit-mask-image:linear-gradient(180deg, #000, transparent 40%);
+    }
+    .special-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:1.6rem; position:relative}
+    .dish-card{
+      background:var(--cream); border-radius:var(--radius); overflow:hidden;
+      border:1px solid rgba(169,133,63,.25);
+      transition:transform .3s ease, box-shadow .3s ease;
+      display:flex; flex-direction:column;
+    }
+    .dish-card:hover{transform:translateY(-6px); box-shadow:var(--shadow)}
+    .dish-card figure{margin:0; aspect-ratio:5/4; overflow:hidden; position:relative}
+    .dish-card figure img{width:100%; height:100%; object-fit:cover; transform:scale(1.32); transition:transform .6s ease}
+    .dish-card:hover figure img{transform:scale(1.4)}
+    .dish-card .tag{
+      position:absolute; top:14px; left:14px;
+      background:var(--night); color:var(--gold);
+      font-size:.75rem; letter-spacing:.12em; text-transform:uppercase;
+      padding:.35rem .75rem; border-radius:999px;
+    }
+    .dish-card .body{padding:1.3rem 1.4rem 1.5rem; display:flex; flex-direction:column; gap:.4rem; flex:1}
+    .dish-card .row{display:flex; justify-content:space-between; align-items:baseline; gap:1rem}
+    .dish-card h3{font-size:1.35rem; color:var(--night)}
+    .dish-card .price{font-family:var(--f-title); color:var(--gold-deep); font-size:1.25rem; white-space:nowrap}
+    .dish-card p{margin:0; color:var(--ink-2); font-size:.95rem}
+    @media (max-width:960px){ .special-grid{grid-template-columns:repeat(2, 1fr)} }
+    @media (max-width:600px){ .special-grid{grid-template-columns:1fr} }
+
+    /* ---------- La carte ---------- */
+    .carte{background:var(--night); color:#fff; overflow:hidden; isolation:isolate}
+    .carte::before{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background-image:var(--zellige); background-size:88px; opacity:.07;
+    }
+    .carte .section-title{color:#fff}
+    .carte .section-lead{color:rgba(255,255,255,.7)}
+    .carte .eyebrow{color:var(--gold)}
+    .tabs{
+      display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem;
+      margin:0 auto 3rem;
+    }
+    .tab{
+      font:inherit; font-weight:500; font-size:.95rem;
+      color:rgba(255,255,255,.8);
+      background:transparent; border:1px solid rgba(212,175,106,.3);
+      padding:.7rem 1.3rem; border-radius:999px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:.5rem;
+      transition:background .2s, color .2s, border-color .2s;
+    }
+    .tab:hover{border-color:var(--gold); color:#fff}
+    .tab[aria-selected="true"]{background:var(--gold); color:var(--night); border-color:var(--gold)}
+    .tab .ar{font-size:1rem; opacity:.75}
+    .panel{display:none}
+    .panel.active{display:block; animation:fade .45s ease}
+    @keyframes fade{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+    .menu-cols{display:grid; grid-template-columns:1fr 1fr; gap:3rem 4.5rem}
+    .menu-group h3{
+      font-size:1.55rem; color:var(--gold);
+      display:flex; align-items:center; gap:.8rem;
+      padding-bottom:.8rem; margin-bottom:.6rem;
+      border-bottom:1px solid rgba(212,175,106,.25);
+    }
+    .menu-group h3 .ar{font-size:1.15rem; color:rgba(255,255,255,.5); margin-left:auto}
+    .menu-group h3 svg{width:22px; height:22px; flex:none}
+    .dishes{list-style:none; margin:0; padding:0}
+    .dish{padding:.85rem 0; border-bottom:1px dashed rgba(255,255,255,.1)}
+    .dish:last-child{border-bottom:0}
+    .dish-row{display:flex; align-items:baseline; gap:.6rem}
+    .dish-row h4{font-family:var(--f-body); font-weight:500; font-size:1.05rem; color:#fff}
+    .dish-row .leader{flex:1; border-bottom:1px dotted rgba(212,175,106,.45); transform:translateY(-4px); min-width:20px}
+    .dish-row .p{font-family:var(--f-title); color:var(--gold); font-size:1.15rem; white-space:nowrap}
+    .dish-row .p small{font-size:.75rem; opacity:.8}
+    .dish p{margin:.2rem 0 0; color:rgba(255,255,255,.6); font-size:.9rem; line-height:1.5}
+    .chef{
+      display:inline-block; margin-inline-start:.45rem; vertical-align:middle;
+      font-size:.65rem; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--night); background:var(--gold); padding:.15rem .5rem; border-radius:999px;
+      font-family:var(--f-body); font-weight:600;
+    }
+    .menu-note{text-align:center; margin:3rem 0 0; color:rgba(255,255,255,.55); font-size:.9rem}
+    @media (max-width:860px){ .menu-cols{grid-template-columns:1fr; gap:2.6rem} }
+
+    /* ---------- Galerie ---------- */
+    .gallery{
+      display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:240px; gap:1rem; grid-auto-flow:dense;
+    }
+    .g-item{
+      position:relative; overflow:hidden; border-radius:var(--radius);
+      cursor:zoom-in; border:0; padding:0; background:var(--sand);
+    }
+    .g-item img{width:100%; height:100%; object-fit:cover; transform:scale(1.36); transition:transform .6s ease}
+    .g-item:hover img{transform:scale(1.44)}
+    .g-item::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg, transparent 55%, rgba(11,27,69,.75));
+      opacity:.9; transition:opacity .3s;
+    }
+    .g-item figcaption{
+      position:absolute; left:1.1rem; bottom:.9rem; z-index:1; color:#fff;
+      font-family:var(--f-title); font-size:1.15rem; text-align:left;
+    }
+    .g-item.tall{grid-row:span 2}
+    .g-item.wide{grid-column:span 2}
+    .g-item.wide img{transform:scale(1.05)}
+    .g-item.wide:hover img{transform:scale(1.12)}
+    @media (max-width:900px){ .gallery{grid-template-columns:repeat(2, 1fr); grid-auto-rows:200px} }
+    @media (max-width:520px){ .gallery{grid-auto-rows:160px; gap:.6rem} .g-item.wide{grid-column:span 2} }
+
+    .lightbox{
+      position:fixed; inset:0; z-index:100;
+      background:rgba(6,14,36,.92);
+      display:none; align-items:center; justify-content:center; padding:20px;
+    }
+    .lightbox.open{display:flex}
+    .lightbox img{max-height:88vh; width:auto; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    .lb-close{
+      position:absolute; top:18px; right:18px;
+      width:48px; height:48px; border-radius:50%;
+      background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.2);
+      font-size:1.4rem; cursor:pointer;
+    }
+
+    /* ---------- Avis ---------- */
+    .reviews{background:var(--sand)}
+    .reviews-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:4rem; align-items:center}
+    .rating-box{
+      background:var(--night); color:#fff; border-radius:20px;
+      padding:2.4rem; position:relative; overflow:hidden; isolation:isolate;
+    }
+    .rating-box::before{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background-image:var(--zellige); background-size:88px; opacity:.1;
+    }
+    .rating-score{display:flex; align-items:center; gap:1.2rem; margin-bottom:1.6rem}
+    .rating-score strong{font-family:var(--f-title); font-weight:400; font-size:4rem; color:var(--gold); line-height:1}
+    .rating-score .stars{color:var(--gold); font-size:1.3rem; letter-spacing:.12em}
+    .rating-score small{display:block; color:rgba(255,255,255,.65)}
+    .quote{border-top:1px solid rgba(212,175,106,.25); padding:1.3rem 0 0; margin:1.3rem 0 0}
+    .quote p{font-family:var(--f-accent); font-style:italic; font-size:1.35rem; line-height:1.4; margin:0 0 .5rem; color:#fff}
+    .quote cite{font-style:normal; font-size:.85rem; color:var(--gold); letter-spacing:.08em}
+    .rating-box .btn{margin-top:1.8rem}
+
+    .slider{position:relative; max-width:440px; margin:0 auto; width:100%}
+    .slides-viewport{overflow:hidden; border-radius:18px; box-shadow:var(--shadow)}
+    .slides{display:flex; transition:transform .5s ease}
+    .slides img{flex:0 0 100%; width:100%; min-width:0; aspect-ratio:4/5; object-fit:cover}
+    .slider-nav{display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1.3rem}
+    .s-btn{
+      width:46px; height:46px; border-radius:50%;
+      border:1px solid var(--gold-deep); background:transparent; color:var(--night);
+      cursor:pointer; display:grid; place-items:center; transition:background .2s;
+    }
+    .s-btn:hover{background:var(--gold)}
+    .s-btn svg{width:20px; height:20px}
+    .dots{display:flex; gap:.5rem}
+    .dot{width:9px; height:9px; border-radius:50%; background:rgba(29,26,21,.2); border:0; padding:0; cursor:pointer; transition:background .2s, width .2s}
+    .dot.active{background:var(--gold-deep); width:26px; border-radius:999px}
+    @media (max-width:960px){ .reviews-grid{grid-template-columns:1fr; gap:3rem} }
+
+    /* ---------- Visite ---------- */
+    .visit-grid{display:grid; grid-template-columns:1fr 1.2fr; gap:0; border-radius:20px; overflow:hidden; box-shadow:var(--shadow); background:#fff}
+    .visit-info{padding:3rem}
+    .info-list{list-style:none; padding:0; margin:2rem 0}
+    .info-list li{display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line)}
+    .info-list li:last-child{border-bottom:0}
+    .info-list .ic{
+      width:44px; height:44px; flex:none; border-radius:50%;
+      background:var(--sand); color:var(--blue); display:grid; place-items:center;
+    }
+    .info-list .ic svg{width:20px; height:20px}
+    .info-list b{display:block; font-family:var(--f-title); font-weight:400; font-size:1.1rem; color:var(--night)}
+    .info-list span, .info-list a{color:var(--ink-2); font-size:.95rem}
+    .info-list a:hover{color:var(--blue)}
+    .visit-actions{display:flex; gap:.7rem; flex-wrap:wrap}
+    .map{min-height:460px; background:var(--sand)}
+    .map iframe{width:100%; height:100%; border:0; display:block; min-height:460px}
+    @media (max-width:900px){
+      .visit-grid{grid-template-columns:1fr}
+      .visit-info{padding:2rem 1.5rem}
+      .map, .map iframe{min-height:340px}
+    }
+
+    /* ---------- Appel à l'action ---------- */
+    .cta{
+      background:var(--blue); color:#fff; text-align:center;
+      padding:5rem 0; overflow:hidden; isolation:isolate;
+    }
+    .cta::before{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background-image:var(--zellige); background-size:88px; opacity:.16;
+    }
+    .cta h2{font-size:clamp(2rem, 4.2vw, 3.2rem); margin:.6rem 0 1rem}
+    .cta p{color:rgba(255,255,255,.78); margin:0 auto 2.2rem; max-width:52ch}
+    .cta .eyebrow{color:var(--gold)}
+    .cta-actions{display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap}
+
+    /* ---------- Pied de page ---------- */
+    footer{background:var(--night); color:rgba(255,255,255,.7); padding:4.5rem 0 0; font-size:.95rem}
+    .foot-border{height:10px; background-image:var(--zellige); background-size:30px; background-color:var(--gold); opacity:1}
+    .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:3rem; padding-bottom:3rem}
+    .foot-logo{width:120px; background:var(--cream); border-radius:14px; padding:.6rem; margin-bottom:1.2rem}
+    footer h4{font-family:var(--f-title); color:var(--gold); font-size:1.2rem; margin-bottom:1rem}
+    footer ul{list-style:none; margin:0; padding:0}
+    footer li{padding:.3rem 0}
+    footer a:hover{color:var(--gold)}
+    .foot-bottom{
+      border-top:1px solid rgba(255,255,255,.1); padding:1.4rem 0;
+      display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:.85rem; color:rgba(255,255,255,.5);
+    }
+    @media (max-width:860px){ .foot-grid{grid-template-columns:1fr; gap:2.2rem} }
+
+    /* ---------- Boutons flottants (mobile) ---------- */
+    .float-call{
+      position:fixed; right:16px; bottom:16px; z-index:70;
+      display:none; gap:.6rem;
+    }
+    .float-call a{
+      width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+      box-shadow:0 12px 30px -8px rgba(0,0,0,.45);
+    }
+    .float-call a svg{width:24px; height:24px}
+    .float-call .wa{background:#25D366; color:#fff}
+    .float-call .tel{background:var(--gold); color:var(--night)}
+    @media (max-width:760px){ .float-call{display:flex} }
+
+    .tel-num{unicode-bidi:isolate; direction:ltr; display:inline-block}
+    /* ---------- Langues ---------- */
+    .nav-end{display:flex; align-items:center; gap:.6rem}
+    .lang-switch{display:flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius:999px; background:#fff}
+    .lang-switch button{
+      font:inherit; font-size:.78rem; font-weight:600; letter-spacing:.04em;
+      border:0; background:transparent; color:var(--ink-2);
+      min-width:34px; height:30px; padding:0 .55rem; border-radius:999px; cursor:pointer;
+      transition:background .2s, color .2s;
+    }
+    .lang-switch button:hover{color:var(--night)}
+    .lang-switch button[aria-pressed="true"]{background:var(--night); color:var(--gold)}
+    .lang-switch .ar-btn{font-family:var(--f-ar); font-size:1.05rem; line-height:1}
+    @media (max-width:1180px) and (min-width:961px){ .brand-text span{display:none} }
+
+    /* Arabe : police, sens de lecture, doublons masqués */
+    html[lang="ar"]{--f-title:"Amiri", serif; --f-accent:"Amiri", serif; --f-body:"Tajawal", system-ui, sans-serif}
+    html[lang="ar"] body{font-size:18px}
+    html[lang="ar"] *{letter-spacing:0 !important}
+    html[lang="ar"] .eyebrow, html[lang="ar"] .hero h1 em, html[lang="ar"] .quote p{font-style:normal}
+    html[lang="ar"] .hero h1{line-height:1.35}
+    html[lang="ar"] .section-title{line-height:1.35}
+    html[lang="ar"] .brand-text span{text-transform:none; font-size:.85rem}
+    html[lang="ar"] .ar:not(.keep){display:none}
+    [dir="rtl"] .btn svg:has(use[href="#i-arrow"]){transform:scaleX(-1)}
+    [dir="rtl"] .hero-small{left:auto; right:-18%}
+    [dir="rtl"] .hero-badge{right:auto; left:-6%}
+    [dir="rtl"] .about-photos .frame{left:auto; right:-18px}
+    [dir="rtl"] .about-photos .ph2{right:auto; left:0}
+    [dir="rtl"] .dish-card .tag{left:auto; right:14px}
+    [dir="rtl"] .g-item figcaption{left:auto; right:1.1rem; text-align:right}
+    [dir="rtl"] .lb-close{right:auto; left:18px}
+    [dir="rtl"] .float-call{right:auto; left:16px}
+    [dir="rtl"] .menu-links a:not(.btn)::after{left:.7rem; right:.7rem}
+    @media (max-width:960px){
+      [dir="rtl"] .hero-small{right:-14%}
+      [dir="rtl"] .hero-badge{left:-12%}
+    }
+    @media (max-width:520px){
+      [dir="rtl"] .hero-badge{left:-8%}
+    }
+
+    /* ---------- Animations ---------- */
+    .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease}
+    .reveal.in{opacity:1; transform:none}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+      .reveal{opacity:1; transform:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Icônes réutilisables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-star8" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 4.7L20 4l-1.7 5.4L23 12l-4.7 2.6L20 20l-5.4-1.7L12 23l-2.6-4.7L4 20l1.7-5.4L1 12l4.7-2.6L4 4l5.4 1.7z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-fish" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2 12c3-4.5 7-6.5 11-6.5 3.6 0 6.3 2.4 8 6.5-1.7 4.1-4.4 6.5-8 6.5-4 0-8-2-11-6.5zM2 12l-1-4M2 12l-1 4"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 9c1 2 1 4 0 6"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 22c4.4 0 7-2.9 7-6.8 0-3.6-2.3-5.8-4-8.2-.6 2-1.6 3-3 3.6.2-3.2-1.3-6.2-4-8.6.2 3.4-3 6.4-3 11.2C5 19.1 7.6 22 12 22z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 22c-1.7 0-3-1.2-3-3 0-2 1.6-3 3-5 1.4 2 3 3 3 5 0 1.8-1.3 3-3 3z"/></symbol>
+      <symbol id="i-tajine" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v2M10.5 5h3l5.5 10H5zM2.5 15h19l-2 3.5H4.5z"/></symbol>
+      <symbol id="i-shell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 21c-5 0-9-3.5-9-8.5C3 7 7 3 12 3s9 4 9 9.5c0 5-4 8.5-9 8.5zM12 21V3M12 21 6 6M12 21l6-15M12 21 3.5 10M12 21l8.5-11"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 19C5 10 10 4 20 4c0 10-6 15-15 15zM5 19l8-8"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5c-.6 1 .6 2 0 3M12 2.5c-.6 1 .6 2 0 3M4 22h14"/></symbol>
+      <symbol id="i-bread" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 11a4 4 0 0 1 0-6c2-1.8 6-2 8-2s6 .2 8 2a4 4 0 0 1 0 6v9H4z"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4z"/></symbol>
+      <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8H16l.6-4h-3.1V9c0-.6.4-1 1-1z"/></symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 2h-3.4v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.5 6.2V8.6a7.7 7.7 0 0 0 4.5 1.4V6.6A4.5 4.5 0 0 1 16.5 2z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Barre du haut -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-info">
+        <span><svg><use href="#i-pin"/></svg>5 Rue al Inde, Diour Jamaa – Qbibat, Rabat</span>
+        <span><svg><use href="#i-phone"/></svg><a href="tel:+212530516153"><span dir="ltr" class="tel-num">05 30 51 61 53</span></a> · <a href="tel:+212602778325"><span dir="ltr" class="tel-num">06 02 77 83 25</span></a></span>
+        <span><svg><use href="#i-clock"/></svg>Service midi &amp; soir</span>
+      </div>
+      <div class="socials">
+        <a href="https://www.facebook.com/riadlhout" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://www.instagram.com/riadlhout" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.tiktok.com/@riadlhout" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête -->
+  <header id="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Riad Lhout — accueil">
+        <img src="logo.png" alt="Logo Restaurant à la Marocaine Riad Lhout" />
+        <div class="brand-text">
+          <strong>Riad Lhout <span class="ar">رياض الحوت</span></strong>
+          <span>Poisson &amp; cuisine marocaine</span>
+        </div>
+      </a>
+
+      <ul class="menu-links" id="menuLinks">
+        <li><a href="#maison">La maison</a></li>
+        <li><a href="#specialites">Spécialités</a></li>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#visite">Nous trouver</a></li>
+        <li><a class="btn btn-blue" href="tel:+212530516153"><svg><use href="#i-phone"/></svg>Réserver</a></li>
+      </ul>
+
+      <div class="nav-end">
+        <div class="lang-switch" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ar" aria-pressed="false" class="ar-btn" lang="ar">ع</button>
+        </div>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menuLinks">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Qbibat · Rabat</span>
+          <h1>Le poisson du jour,<br /><em>à la marocaine.</em></h1>
+          <p class="hero-ar ar">رياض الحوت — حوت طري وماكلة بلدية</p>
+          <p class="lead">
+            Friture dorée, poisson machwi, tajines de la mer et pastilla de poisson :
+            chez Riad Lhout, la mer se cuisine avec les gestes et les épices de la tradition marocaine.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#carte">Découvrir la carte <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="tel:+212530516153"><svg><use href="#i-phone"/></svg><span dir="ltr" class="tel-num">05 30 51 61 53</span></a>
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact">
+              <strong>4,1 <span class="stars">★★★★</span></strong>
+              <span>128 avis Google</span>
+            </div>
+            <div class="fact">
+              <strong>40+</strong>
+              <span>plats à la carte</span>
+            </div>
+            <div class="fact">
+              <strong>Midi &amp; soir</strong>
+              <span>Sur place · À emporter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="arch hero-arch">
+            <img src="7.webp" alt="Grand plateau de poissons grillés, crevettes et légumes farcis" />
+          </div>
+          <div class="hero-small">
+            <img src="4.webp" alt="Dorade grillée servie avec riz et légumes" />
+          </div>
+          <div class="hero-badge">
+            <div class="ic"><svg><use href="#i-fish"/></svg></div>
+            <div><b>Arrivage du jour</b>Poisson frais, cuisiné minute</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bandeau -->
+    <div class="ribbon" aria-hidden="true" dir="ltr">
+      <div class="ribbon-track">
+        <span>Friture mixte</span><span>Loup bar machwi</span><span>Tajine de poisson</span><span>Pastilla de poisson</span><span>Paella</span><span>Tajine de moules</span><span>Rfissa</span><span>Tanjia</span><span>Thé à la menthe</span>
+        <span>Friture mixte</span><span>Loup bar machwi</span><span>Tajine de poisson</span><span>Pastilla de poisson</span><span>Paella</span><span>Tajine de moules</span><span>Rfissa</span><span>Tanjia</span><span>Thé à la menthe</span>
+      </div>
+    </div>
+
+    <!-- ============ LA MAISON ============ -->
+    <section id="maison">
+      <div class="container about-grid">
+        <div class="about-photos reveal">
+          <div class="frame"></div>
+          <div class="arch"><img src="images/3.webp" alt="Table garnie de poissons grillés, riz et briouates" loading="lazy" /></div>
+          <div class="ph2"><img src="3.webp" alt="Tajine de moules dans une assiette marocaine peinte" loading="lazy" /></div>
+        </div>
+
+        <div class="about-text reveal">
+          <span class="eyebrow">La maison</span>
+          <h2 class="section-title">Un riad de la mer au cœur de Rabat</h2>
+          <p class="big">
+            Riad Lhout, c'est une table marocaine simple et généreuse, où le poisson est roi.
+          </p>
+          <p>
+            Chaque jour, nous sélectionnons merlans, soles, dorades, loups bar, calamars et crevettes
+            pour les préparer comme à la maison : frits à la minute, grillés machwi,
+            mijotés en tajine à l'huile d'olive, à l'ail et à la tomate, ou roulés dans une pastilla croustillante.
+          </p>
+          <p>
+            Et parce qu'une vraie table marocaine se partage, la carte garde aussi ses classiques
+            beldi — rfissa, tanjia, tajines — servis avec du pain tafarnout et un thé bien chaud.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <div class="ic"><svg><use href="#i-fish"/></svg></div>
+              <h3>Poisson frais</h3>
+              <p>Une sélection du jour, travaillée dans le respect du produit.</p>
+            </div>
+            <div class="feature">
+              <div class="ic"><svg><use href="#i-flame"/></svg></div>
+              <h3>Machwi &amp; friture</h3>
+              <p>Grillé ou frit à la commande, doré et croustillant.</p>
+            </div>
+            <div class="feature">
+              <div class="ic"><svg><use href="#i-tajine"/></svg></div>
+              <h3>Recettes beldi</h3>
+              <p>Tajines, pastilla et plats populaires à la marocaine.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SPÉCIALITÉS ============ -->
+    <section class="specials" id="specialites">
+      <div class="container">
+        <div class="head-center reveal">
+          <span class="eyebrow">Nos spécialités</span>
+          <h2 class="section-title">Les incontournables de la mer</h2>
+          <p class="section-lead">Les assiettes que nos clients redemandent — servies avec légumes, riz et briouates maison.</p>
+          <div class="star-divider"><span></span><svg><use href="#i-star8"/></svg><span></span></div>
+        </div>
+
+        <div class="special-grid">
+          <article class="dish-card reveal">
+            <figure><img src="5.webp" alt="Loup bar grillé entier avec légumes et riz" loading="lazy" /><span class="tag">Signature</span></figure>
+            <div class="body">
+              <div class="row"><h3>Loup Bar Machwi</h3><span class="price">97 DH</span></div>
+              <p>Loup bar entier grillé, servi avec légumes sautés et riz.</p>
+            </div>
+          </article>
+
+          <article class="dish-card reveal">
+            <figure><img src="2.webp" alt="Assiette de poissons grillés mixtes, crevettes et calamars" loading="lazy" /><span class="tag">À partager</span></figure>
+            <div class="body">
+              <div class="row"><h3>Poisson Mixte Machwi</h3><span class="price">90 DH</span></div>
+              <p>Merlan, soles, crevettes et calamars grillés, citron et herbes fraîches.</p>
+            </div>
+          </article>
+
+          <article class="dish-card reveal">
+            <figure><img src="4.webp" alt="Dorade grillée avec riz, légumes et salade" loading="lazy" /></figure>
+            <div class="body">
+              <div class="row"><h3>Dorade Machwi</h3><span class="price">97 DH</span></div>
+              <p>Dorade ouverte et grillée, légumes de saison, riz et salade marocaine.</p>
+            </div>
+          </article>
+
+          <article class="dish-card reveal">
+            <figure><img src="3.webp" alt="Tajine de moules sauce tomate et citron" loading="lazy" /><span class="tag">Beldi</span></figure>
+            <div class="body">
+              <div class="row"><h3>Tajine de Moules</h3><span class="price">67 DH</span></div>
+              <p>Moules mijotées à l'huile d'olive, ail et sauce tomate, avec pain tafarnout.</p>
+            </div>
+          </article>
+
+          <article class="dish-card reveal">
+            <figure><img src="1.webp" alt="Paella aux crevettes, palourdes et poivrons" loading="lazy" /></figure>
+            <div class="body">
+              <div class="row"><h3>Paella Valencienne</h3><span class="price">85 DH</span></div>
+              <p>Riz safrané aux fruits de mer et poulet, poivrons et citron.</p>
+            </div>
+          </article>
+
+          <article class="dish-card reveal">
+            <figure><img src="images/4.webp" alt="Poisson plat grillé avec riz et citron" loading="lazy" /></figure>
+            <div class="body">
+              <div class="row"><h3>Grillades de poisson</h3><span class="price">dès 90 DH</span></div>
+              <p>Selon l'arrivage : loup bar, dorade, saumon ou poisson mixte, grillés minute.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA CARTE ============ -->
+    <section class="carte" id="carte">
+      <div class="container">
+        <div class="head-center reveal">
+          <span class="eyebrow">La carte</span>
+          <h2 class="section-title">De la mer à la table</h2>
+          <p class="section-lead">Poissons et fruits de mer d'abord, plats beldi ensuite — et de quoi régaler tout le monde.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Catégories du menu">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="p-mer" id="t-mer">La mer <span class="ar">البحر</span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-beldi" id="t-beldi">Beldi &amp; machawi <span class="ar">بلدي</span></button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-snack" id="t-snack">Pizzas &amp; snack</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p-douceurs" id="t-douceurs">Desserts &amp; boissons</button>
+        </div>
+
+        <!-- Panneau : LA MER -->
+        <div class="panel active" id="p-mer" role="tabpanel" aria-labelledby="t-mer">
+          <div class="menu-cols">
+            <div class="menu-group">
+              <h3><svg><use href="#i-fish"/></svg>Friture de poissons <span class="ar">قلي</span></h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Friture Mixte <span class="chef">Coup de cœur</span></h4><span class="leader"></span><span class="p">85 <small>DH</small></span></div><p>Crevettes, calamar, soles, merlan.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Friture de Merlans</h4><span class="leader"></span><span class="p">75 <small>DH</small></span></div><p>Friture légère et croustillante.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Friture de Soles</h4><span class="leader"></span><span class="p">75 <small>DH</small></span></div><p>Soles dorées à la perfection.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Friture de Calamars</h4><span class="leader"></span><span class="p">85 <small>DH</small></span></div><p>Calamars croustillants, goût marin.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-flame"/></svg>Grillade de poissons <span class="ar">مشوي</span></h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Loup Bar Machwi</h4><span class="leader"></span><span class="p">97 <small>DH</small></span></div><p>Servi avec légumes et riz.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Dorade Machwi</h4><span class="leader"></span><span class="p">97 <small>DH</small></span></div><p>Servie avec légumes et riz.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Poisson Mixte Machwi</h4><span class="leader"></span><span class="p">90 <small>DH</small></span></div><p>Merlan, soles, crevettes, calamars.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Saumon Grillé</h4><span class="leader"></span><span class="p">120 <small>DH</small></span></div><p>Servi avec légumes et riz.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-tajine"/></svg>Plats de poisson <span class="ar">أطباق الحوت</span></h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Tajine de Poisson <span class="chef">Maison</span></h4><span class="leader"></span><span class="p">97 <small>DH</small></span></div><p>Poisson et légumes à la marocaine (dorade, loup bar ou ombrine).</p></li>
+                <li class="dish"><div class="dish-row"><h4>Pastilla de Poisson</h4><span class="leader"></span><span class="p">85 <small>DH</small></span></div><p>Fruits de mer, filet de poisson et vermicelles.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Paella Valencienne</h4><span class="leader"></span><span class="p">85 <small>DH</small></span></div><p>Fruits de mer et poulet, riz et légumes.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Tajine Boulette de Merlan</h4><span class="leader"></span><span class="p">75 <small>DH</small></span></div><p>Huile d'olive, ail et sauce tomate.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-shell"/></svg>Soupes &amp; tajines de la mer</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Soupe aux Fruits de Mer</h4><span class="leader"></span><span class="p">75 <small>DH</small></span></div><p>Surimi, crevettes, calamar, moules, vermicelles, champignon noir, fumet de poisson.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Soupe de Poisson</h4><span class="leader"></span><span class="p">27 <small>DH</small></span></div><p>Bisque de crevettes et fumet de poisson.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Tajine de Calamars</h4><span class="leader"></span><span class="p">85 <small>DH</small></span></div><p>Calamar, huile d'olive, ail et sauce tomate.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Tajine de Moules</h4><span class="leader"></span><span class="p">67 <small>DH</small></span></div><p>Moules, huile d'olive, ail et sauce tomate.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-leaf"/></svg>Entrées froides</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Salade Fruits de Mer</h4><span class="leader"></span><span class="p">70 <small>DH</small></span></div><p>Crevette, calamar, moules, surimi, légumes, anchois, laitue et sauce basilic.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Avocat aux Crevettes</h4><span class="leader"></span><span class="p">70 <small>DH</small></span></div><p>Crevettes, avocat, tomate, laitue et sauce.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Salade Anchois Marinés</h4><span class="leader"></span><span class="p">40 <small>DH</small></span></div><p>Filet d'anchois, tomates, olives, oignon, concombre, laitue.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Salade Niçoise</h4><span class="leader"></span><span class="p">35 <small>DH</small></span></div><p>Carotte, betterave, pomme de terre, tomate, thon, concombre, œufs, riz, chou, fromage, laitue et sauce.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-bread"/></svg>Suppléments</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Pain Tafarnout</h4><span class="leader"></span><span class="p">11 <small>DH</small></span></div><p>Pain traditionnel cuit au four.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Lentilles</h4><span class="leader"></span><span class="p">14 <small>DH</small></span></div></li>
+                <li class="dish"><div class="dish-row"><h4>Frites</h4><span class="leader"></span><span class="p">10 <small>DH</small></span></div></li>
+                <li class="dish"><div class="dish-row"><h4>Riz</h4><span class="leader"></span><span class="p">10 <small>DH</small></span></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panneau : BELDI -->
+        <div class="panel" id="p-beldi" role="tabpanel" aria-labelledby="t-beldi">
+          <div class="menu-cols">
+            <div class="menu-group">
+              <h3><svg><use href="#i-tajine"/></svg>Nos plats beldi <span class="ar">بلدي</span></h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Tanjia</h4><span class="leader"></span><span class="p">85 <small>DH</small></span></div><p>Viande, citron confit, smen et huile d'olive.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Rfissa</h4><span class="leader"></span><span class="p">65 <small>DH</small></span></div><p>Poulet, lentilles et msemen.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Tajine de Viande aux Pruneaux</h4><span class="leader"></span><span class="p">62 <small>DH</small></span></div><p>Viande, pruneaux et amandes.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Tajine Poulet Daghmira</h4><span class="leader"></span><span class="p">58 <small>DH</small></span></div><p>Poulet, citron confit, oignons, olives et frites.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-flame"/></svg>Nos machawi <span class="ar">مشاوي</span></h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Chwa Côtelette</h4><span class="leader"></span><span class="p">80 <small>DH</small></span></div><p>Servie avec frites et riz.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Chwa Mixte</h4><span class="leader"></span><span class="p">75 <small>DH</small></span></div><p>Viande hachée, côtelette et poulet, avec frites et riz.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Chwa Viande Hachée</h4><span class="leader"></span><span class="p">65 <small>DH</small></span></div><p>Servie avec frites et riz.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Brochette de Poulet</h4><span class="leader"></span><span class="p">65 <small>DH</small></span></div><p>Servie avec frites et riz.</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panneau : SNACK -->
+        <div class="panel" id="p-snack" role="tabpanel" aria-labelledby="t-snack">
+          <div class="menu-cols">
+            <div class="menu-group">
+              <h3>Pizzas, pâtes &amp; émincés</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Spaghetti Fruits de Mer</h4><span class="leader"></span><span class="p">75 <small>DH</small></span></div><p>Fromage, sauce tomate ou sauce blanche.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Émincé de Poulet</h4><span class="leader"></span><span class="p">67 <small>DH</small></span></div><p>Poulet, champignons, légumes et riz.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Pizza Fruits de Mer</h4><span class="leader"></span><span class="p">65 <small>DH</small></span></div><p>Olives, légumes, champignons, fromage et sauce.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Pizza Margherita</h4><span class="leader"></span><span class="p">35 <small>DH</small></span></div><p>Fromage et sauce tomate.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3>Sandwichs</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Sandwich Mixte + Frites</h4><span class="leader"></span><span class="p">50 <small>DH</small></span></div><p>Viande hachée, poulet, laitue, tomates, oignons, fromage et sauce rose.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Sandwich Viande Hachée + Frites</h4><span class="leader"></span><span class="p">45 <small>DH</small></span></div><p>Laitue, tomates, oignons, fromage et sauce rose.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Sandwich Poulet + Frites</h4><span class="leader"></span><span class="p">45 <small>DH</small></span></div><p>Laitue, tomates, oignons, fromage et sauce rose.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Hamburger + Frites</h4><span class="leader"></span><span class="p">42 <small>DH</small></span></div><p>Laitue, tomates et sauce rose.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3>Burgers &amp; paninis</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Panini Fruits de Mer + Frites</h4><span class="leader"></span><span class="p">63 <small>DH</small></span></div><p>Fromage et sauce rose.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Cheeseburger + Frites</h4><span class="leader"></span><span class="p">45 <small>DH</small></span></div><p>Fromage, laitue, tomates et sauce rose.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Panini Viande Hachée + Frites</h4><span class="leader"></span><span class="p">40 <small>DH</small></span></div><p>Fromage et sauce rose.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Panini Poulet + Frites</h4><span class="leader"></span><span class="p">40 <small>DH</small></span></div><p>Fromage et sauce rose.</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panneau : DOUCEURS -->
+        <div class="panel" id="p-douceurs" role="tabpanel" aria-labelledby="t-douceurs">
+          <div class="menu-cols">
+            <div class="menu-group">
+              <h3>Desserts</h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Salade de Fruits</h4><span class="leader"></span><span class="p">17 <small>DH</small></span></div><p>Fruits frais de saison.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Crème Caramel</h4><span class="leader"></span><span class="p">15 <small>DH</small></span></div><p>Douce et fondante.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Crème Brûlée</h4><span class="leader"></span><span class="p">15 <small>DH</small></span></div><p>Crème onctueuse, fine couche caramélisée.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Mousse au Chocolat</h4><span class="leader"></span><span class="p">15 <small>DH</small></span></div><p>Légère et aérienne.</p></li>
+              </ul>
+            </div>
+
+            <div class="menu-group">
+              <h3><svg><use href="#i-cup"/></svg>Boissons <span class="ar">مشروبات</span></h3>
+              <ul class="dishes">
+                <li class="dish"><div class="dish-row"><h4>Jus Frais</h4><span class="leader"></span><span class="p">20 <small>DH</small></span></div><p>Selon disponibilité.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Café Marocain aux Épices</h4><span class="leader"></span><span class="p">18 <small>DH</small></span></div><p>Café traditionnel parfumé aux épices.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Thé à la Marocaine</h4><span class="leader"></span><span class="p">13 <small>DH</small></span></div><p>Servi bien chaud.</p></li>
+                <li class="dish"><div class="dish-row"><h4>Limonade</h4><span class="leader"></span><span class="p">10 <small>DH</small></span></div><p>Fraîche et désaltérante.</p></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-note">Prix en dirhams (DH).</p>
+      </div>
+    </section>
+
+    <!-- ============ GALERIE ============ -->
+    <section id="galerie">
+      <div class="container">
+        <div class="head-center reveal">
+          <span class="eyebrow">Galerie</span>
+          <h2 class="section-title">Dans nos assiettes</h2>
+          <p class="section-lead">Quelques plats sortis de notre cuisine. Touchez une photo pour l'agrandir.</p>
+          <div class="star-divider"><span></span><svg><use href="#i-star8"/></svg><span></span></div>
+        </div>
+
+        <div class="gallery reveal">
+          <button class="g-item tall" data-full="7.webp"><img src="7.webp" alt="Plateau de la mer" loading="lazy" /><figcaption>Plateau de la mer</figcaption></button>
+          <button class="g-item wide" data-full="1.webp"><img src="1.webp" alt="Paella aux fruits de mer" loading="lazy" /><figcaption>Paella</figcaption></button>
+          <button class="g-item" data-full="5.webp"><img src="5.webp" alt="Loup bar machwi" loading="lazy" /><figcaption>Loup bar machwi</figcaption></button>
+          <button class="g-item" data-full="3.webp"><img src="3.webp" alt="Tajine de moules" loading="lazy" /><figcaption>Tajine de moules</figcaption></button>
+          <button class="g-item tall" data-full="2.webp"><img src="2.webp" alt="Friture et grillade mixte" loading="lazy" /><figcaption>Friture &amp; machwi</figcaption></button>
+          <button class="g-item" data-full="4.webp"><img src="4.webp" alt="Dorade grillée" loading="lazy" /><figcaption>Dorade grillée</figcaption></button>
+          <button class="g-item wide" data-full="images/3.webp"><img src="images/3.webp" alt="Table de grillades de poisson" loading="lazy" /><figcaption>Grillades du jour</figcaption></button>
+          <button class="g-item" data-full="images/4.webp"><img src="images/4.webp" alt="Poisson plat grillé" loading="lazy" /><figcaption>Poisson du jour</figcaption></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVIS ============ -->
+    <section class="reviews" id="avis">
+      <div class="container reviews-grid">
+        <div class="rating-box reveal">
+          <span class="eyebrow">Avis clients</span>
+          <div class="rating-score" style="margin-top:1.2rem">
+            <strong>4,1</strong>
+            <div>
+              <span class="stars">★★★★☆</span>
+              <small>128 avis sur Google Maps</small>
+            </div>
+          </div>
+          <blockquote class="quote">
+            <p dir="ltr" lang="en">« Best fish restaurant in Rabat, diverse menu, good quality/price. »</p>
+            <cite><bdi>— Mohammed B., Google</bdi></cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p dir="ltr" lang="en">« Very good fried fish, the paëla is superb, the price is reasonable. »</p>
+            <cite><bdi>— Kenza S., Google</bdi></cite>
+          </blockquote>
+          <a class="btn btn-gold" href="https://maps.app.goo.gl/tZjBp5ahZ6WComK69" target="_blank" rel="noopener">Laisser un avis <svg><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="slider reveal" aria-roledescription="carrousel" aria-label="Captures d'avis clients">
+          <div class="slides-viewport" dir="ltr">
+            <div class="slides" id="slides">
+              <img src="avies/1.webp" alt="Avis client 1" loading="lazy" />
+              <img src="avies/2.webp" alt="Avis client 2" loading="lazy" />
+              <img src="avies/3.webp" alt="Avis client 3" loading="lazy" />
+              <img src="avies/4.webp" alt="Avis client 4" loading="lazy" />
+            </div>
+          </div>
+          <div class="slider-nav" dir="ltr">
+            <button class="s-btn" id="prev" aria-label="Avis précédent"><svg><use href="#i-back"/></svg></button>
+            <div class="dots" id="dots"></div>
+            <button class="s-btn" id="next" aria-label="Avis suivant"><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOUS TROUVER ============ -->
+    <section id="visite">
+      <div class="container">
+        <div class="head-center reveal">
+          <span class="eyebrow">Nous trouver</span>
+          <h2 class="section-title">Venez vous attabler</h2>
+          <p class="section-lead">À deux pas de Diour Jamaa, dans le quartier de Qbibat à Rabat.</p>
+        </div>
+
+        <div class="visit-grid reveal">
+          <div class="visit-info">
+            <h3 style="font-size:1.8rem; color:var(--night)">Riad Lhout <span class="ar" style="color:var(--gold-deep)">رياض الحوت</span></h3>
+            <ul class="info-list">
+              <li>
+                <div class="ic"><svg><use href="#i-pin"/></svg></div>
+                <div><b>Adresse</b><span>5 Rue al Inde, Diour Jamaa – Qbibat, Rabat</span></div>
+              </li>
+              <li>
+                <div class="ic"><svg><use href="#i-phone"/></svg></div>
+                <div><b>Réservations</b><a href="tel:+212530516153"><span dir="ltr" class="tel-num">05 30 51 61 53</span></a> · <a href="tel:+212602778325"><span dir="ltr" class="tel-num">06 02 77 83 25</span></a></div>
+              </li>
+              <li>
+                <div class="ic"><svg><use href="#i-clock"/></svg></div>
+                <div><b>Horaires</b><span>Service midi &amp; soir</span></div>
+              </li>
+              <li>
+                <div class="ic"><svg><use href="#i-bag"/></svg></div>
+                <div><b>Services</b><span>Sur place · À emporter</span></div>
+              </li>
+            </ul>
+            <div class="visit-actions">
+              <a class="btn btn-blue" target="_blank" rel="noopener" href="https://maps.app.goo.gl/tZjBp5ahZ6WComK69"><svg><use href="#i-map"/></svg>Itinéraire</a>
+              <a class="btn btn-line" href="tel:+212530516153"><svg><use href="#i-phone"/></svg>Appeler</a>
+            </div>
+          </div>
+          <div class="map">
+            <iframe title="Carte — Riad Lhout, Rabat" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d698.0363742860044!2d-6.851103646627684!3d34.016113083376275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda76c65d89ba651%3A0x7d2c864acff9bf75!2zUmlhZCBMaG91dGUg2LHZitin2LYg2KfZhNit2YjYqg!5e1!3m2!1sen!2sma!4v1769732616380!5m2!1sen!2sma" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contact">
+      <div class="container reveal">
+        <span class="eyebrow">Réservation</span>
+        <h2>Une table pour ce soir ?</h2>
+        <p>Appelez-nous ou écrivez-nous sur WhatsApp : on vous réserve une place et le meilleur poisson du jour.</p>
+        <div class="cta-actions">
+          <a class="btn btn-gold" href="tel:+212530516153"><svg><use href="#i-phone"/></svg><span dir="ltr" class="tel-num">05 30 51 61 53</span></a>
+          <a class="btn btn-ghost" href="https://wa.me/212602778325" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp <span dir="ltr" class="tel-num">06 02 77 83 25</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        <img class="foot-logo" src="logo.png" alt="Riad Lhout" loading="lazy" />
+        <p style="margin:0 0 1.2rem; max-width:40ch">Restaurant à la marocaine spécialisé dans le poisson et les fruits de mer, avec les plats populaires beldi qu'on aime partager.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/riadlhout" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/riadlhout" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://www.tiktok.com/@riadlhout" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#maison">La maison</a></li>
+          <li><a href="#specialites">Spécialités</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#avis">Avis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>5 Rue al Inde, Diour Jamaa<br />Qbibat – Rabat</li>
+          <li><a href="tel:+212530516153"><span dir="ltr" class="tel-num">05 30 51 61 53</span></a></li>
+          <li><a href="tel:+212602778325"><span dir="ltr" class="tel-num">06 02 77 83 25</span></a></li>
+          <li>@riadlhout</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© <span id="year"></span> Restaurant Riad Lhout · Rabat</span>
+      <span class="ar keep">رياض الحوت — مرحبا بكم</span>
+    </div>
+    <div class="foot-border"></div>
+  </footer>
+
+  <!-- Boutons flottants mobile -->
+  <div class="float-call">
+    <a class="wa" href="https://wa.me/212602778325" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+    <a class="tel" href="tel:+212530516153" aria-label="Appeler"><svg><use href="#i-phone"/></svg></a>
+  </div>
+
+  <!-- Visionneuse -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de la photo">
+    <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+    <img id="lbImg" src="" alt="" />
+  </div>
+
+  <script>
+    // ===== Traductions (FR = texte d'origine de la page) =====
+    const I18N = {
+"WhatsApp": ["WhatsApp", "واتساب"],
+"5 Rue al Inde, Diour Jamaa – Qbibat, Rabat": [
+"5 Rue al Inde, Diour Jamaa – Qbibat, Rabat",
+"5 زنقة الهند، ديور الجامع – القبيبات، الرباط"
+],
+"Service midi & soir": [
+"Lunch & dinner service",
+"الخدمة ظهراً ومساءً"
+],
+"Riad Lhout": [
+"Riad Lhout",
+"رياض الحوت"
+],
+"Poisson & cuisine marocaine": [
+"Fish & Moroccan cuisine",
+"سمك ومطبخ مغربي"
+],
+"La maison": [
+"Our house",
+"مطعمنا"
+],
+"Spécialités": [
+"Specialties",
+"أطباقنا المميزة"
+],
+"La carte": [
+"Menu",
+"قائمة الطعام"
+],
+"Galerie": [
+"Gallery",
+"معرض الصور"
+],
+"Avis": [
+"Reviews",
+"آراء الزبائن"
+],
+"Nous trouver": [
+"Find us",
+"موقعنا"
+],
+"Réserver": [
+"Book",
+"احجز"
+],
+"Qbibat · Rabat": [
+"Qbibat · Rabat",
+"القبيبات · الرباط"
+],
+"Le poisson du jour,": [
+"Today's catch,",
+"سمك اليوم،"
+],
+"à la marocaine.": [
+"the Moroccan way.",
+"على الطريقة المغربية."
+],
+"Friture dorée, poisson machwi, tajines de la mer et pastilla de poisson : chez Riad Lhout, la mer se cuisine avec les gestes et les épices de la tradition marocaine.": [
+"Golden fried fish, machwi grills, seafood tajines and fish pastilla: at Riad Lhout, the sea is cooked with the gestures and spices of Moroccan tradition.",
+"قلي ذهبي، سمك مشوي، طواجن البحر وبسطيلة الحوت: في رياض الحوت نطهو خيرات البحر بلمسة وتوابل المطبخ المغربي الأصيل."
+],
+"Découvrir la carte": [
+"See the menu",
+"اكتشف قائمة الطعام"
+],
+"4,1": [
+"4.1",
+"4.1"
+],
+"128 avis Google": [
+"128 Google reviews",
+"128 تقييماً على Google"
+],
+"plats à la carte": [
+"dishes on the menu",
+"طبقاً في القائمة"
+],
+"Midi & soir": [
+"Lunch & dinner",
+"ظهراً ومساءً"
+],
+"Sur place · À emporter": [
+"Dine in · Takeaway",
+"في المطعم · طلبات سفري"
+],
+"Arrivage du jour": [
+"Today's catch",
+"صيد اليوم"
+],
+"Poisson frais, cuisiné minute": [
+"Fresh fish, cooked to order",
+"سمك طري يُطهى عند الطلب"
+],
+"Friture mixte": [
+"Mixed fried fish",
+"قلي مشكل"
+],
+"Loup bar machwi": [
+"Grilled sea bass",
+"قاروص مشوي"
+],
+"Tajine de poisson": [
+"Fish tajine",
+"طاجين الحوت"
+],
+"Pastilla de poisson": [
+"Fish pastilla",
+"بسطيلة الحوت"
+],
+"Paella": [
+"Paella",
+"بايلا"
+],
+"Tajine de moules": [
+"Mussel tajine",
+"طاجين بوزروك"
+],
+"Rfissa": [
+"Rfissa",
+"الرفيسة"
+],
+"Tanjia": [
+"Tanjia",
+"الطنجية"
+],
+"Thé à la menthe": [
+"Mint tea",
+"أتاي بالنعناع"
+],
+"Un riad de la mer au cœur de Rabat": [
+"A seafood riad in the heart of Rabat",
+"رياضٌ للبحر في قلب الرباط"
+],
+"Riad Lhout, c'est une table marocaine simple et généreuse, où le poisson est roi.": [
+"Riad Lhout is a simple, generous Moroccan table where fish is king.",
+"رياض الحوت مائدة مغربية بسيطة وكريمة، السمك فيها هو الملك."
+],
+"Chaque jour, nous sélectionnons merlans, soles, dorades, loups bar, calamars et crevettes pour les préparer comme à la maison : frits à la minute, grillés machwi, mijotés en tajine à l'huile d'olive, à l'ail et à la tomate, ou roulés dans une pastilla croustillante.": [
+"Every day we select whiting, sole, sea bream, sea bass, squid and prawns and cook them the home-style way: fried to order, grilled machwi, slow-cooked in a tajine with olive oil, garlic and tomato, or wrapped in a crispy pastilla.",
+"كل يوم نختار النازلي والصول والدوراد والقاروص والكلامار والقمرون لنحضّرها كما في البيت: مقلية في الحين، مشوية، مطهوّة في الطاجين بزيت الزيتون والثوم والطماطم، أو ملفوفة في بسطيلة مقرمشة."
+],
+"Et parce qu'une vraie table marocaine se partage, la carte garde aussi ses classiques beldi — rfissa, tanjia, tajines — servis avec du pain tafarnout et un thé bien chaud.": [
+"And because a true Moroccan table is meant to be shared, the menu also keeps its beldi classics — rfissa, tanjia, tajines — served with tafarnout bread and a hot glass of tea.",
+"ولأن المائدة المغربية الحقيقية تُتقاسم، تحتفظ قائمتنا أيضاً بأطباقها البلدية — الرفيسة، الطنجية، الطواجن — تُقدَّم مع خبز تافرنوت وكأس أتاي ساخن."
+],
+"Poisson frais": [
+"Fresh fish",
+"سمك طري"
+],
+"Une sélection du jour, travaillée dans le respect du produit.": [
+"A daily selection, prepared with respect for the produce.",
+"اختيار يومي يُحضَّر باحترام لجودة المنتوج."
+],
+"Machwi & friture": [
+"Grilled & fried",
+"مشوي ومقلي"
+],
+"Grillé ou frit à la commande, doré et croustillant.": [
+"Grilled or fried to order, golden and crispy.",
+"مشوي أو مقلي عند الطلب، ذهبي ومقرمش."
+],
+"Recettes beldi": [
+"Beldi recipes",
+"وصفات بلدية"
+],
+"Tajines, pastilla et plats populaires à la marocaine.": [
+"Tajines, pastilla and popular Moroccan dishes.",
+"طواجن وبسطيلة وأطباق شعبية مغربية."
+],
+"Nos spécialités": [
+"Our specialties",
+"أطباقنا المميزة"
+],
+"Les incontournables de la mer": [
+"Seafood must-haves",
+"روائع البحر التي لا تُفوَّت"
+],
+"Les assiettes que nos clients redemandent — servies avec légumes, riz et briouates maison.": [
+"The plates our guests keep coming back for — served with vegetables, rice and homemade briouates.",
+"الأطباق التي يطلبها زبائننا مراراً — تُقدَّم مع الخضر والأرز والبريوات المنزلية."
+],
+"Signature": [
+"Signature",
+"طبق البيت"
+],
+"Loup Bar Machwi": [
+"Grilled Sea Bass",
+"قاروص مشوي"
+],
+"97 DH": [
+"97 DH",
+"97 درهم"
+],
+"Loup bar entier grillé, servi avec légumes sautés et riz.": [
+"Whole grilled sea bass, served with sautéed vegetables and rice.",
+"قاروص كامل مشوي، يُقدَّم مع خضر مقلّبة وأرز."
+],
+"À partager": [
+"To share",
+"للمشاركة"
+],
+"Poisson Mixte Machwi": [
+"Mixed Fish Grill",
+"حوت مشكل مشوي"
+],
+"90 DH": [
+"90 DH",
+"90 درهم"
+],
+"Merlan, soles, crevettes et calamars grillés, citron et herbes fraîches.": [
+"Grilled whiting, sole, prawns and squid, with lemon and fresh herbs.",
+"نازلي وصول وقمرون وكلامار مشوي، مع الحامض والأعشاب الطرية."
+],
+"Dorade Machwi": [
+"Grilled Sea Bream",
+"دوراد مشوي"
+],
+"Dorade ouverte et grillée, légumes de saison, riz et salade marocaine.": [
+"Butterflied grilled sea bream, seasonal vegetables, rice and Moroccan salad.",
+"دوراد مفتوح ومشوي، خضر الموسم، أرز وسلطة مغربية."
+],
+"Beldi": [
+"Beldi",
+"بلدي"
+],
+"Tajine de Moules": [
+"Mussel Tajine",
+"طاجين بوزروك"
+],
+"67 DH": [
+"67 DH",
+"67 درهم"
+],
+"Moules mijotées à l'huile d'olive, ail et sauce tomate, avec pain tafarnout.": [
+"Mussels simmered in olive oil, garlic and tomato sauce, with tafarnout bread.",
+"بوزروك مطهو بزيت الزيتون والثوم وصلصة الطماطم، مع خبز تافرنوت."
+],
+"Paella Valencienne": [
+"Valencian Paella",
+"بايلا فالنسيا"
+],
+"85 DH": [
+"85 DH",
+"85 درهم"
+],
+"Riz safrané aux fruits de mer et poulet, poivrons et citron.": [
+"Saffron rice with seafood and chicken, peppers and lemon.",
+"أرز بالزعفران مع فواكه البحر والدجاج والفلفل والحامض."
+],
+"Grillades de poisson": [
+"Fish grills",
+"مشويات الحوت"
+],
+"dès 90 DH": [
+"from 90 DH",
+"ابتداءً من 90 درهم"
+],
+"Selon l'arrivage : loup bar, dorade, saumon ou poisson mixte, grillés minute.": [
+"Depending on the catch: sea bass, sea bream, salmon or mixed fish, grilled to order.",
+"حسب صيد اليوم: قاروص، دوراد، سلمون أو حوت مشكل، مشوي عند الطلب."
+],
+"De la mer à la table": [
+"From sea to table",
+"من البحر إلى المائدة"
+],
+"Poissons et fruits de mer d'abord, plats beldi ensuite — et de quoi régaler tout le monde.": [
+"Fish and seafood first, beldi dishes next — and something for everyone.",
+"السمك وفواكه البحر أولاً، ثم الأطباق البلدية — وما يُرضي جميع الأذواق."
+],
+"La mer": [
+"Seafood",
+"البحر"
+],
+"Beldi & machawi": [
+"Beldi & grills",
+"بلدي ومشاوي"
+],
+"Pizzas & snack": [
+"Pizzas & snacks",
+"بيتزا ووجبات خفيفة"
+],
+"Desserts & boissons": [
+"Desserts & drinks",
+"حلويات ومشروبات"
+],
+"Friture de poissons": [
+"Fried fish",
+"قلي الحوت"
+],
+"Friture Mixte": [
+"Mixed Fried Fish",
+"قلي مشكل"
+],
+"Coup de cœur": [
+"Favourite",
+"المفضّل"
+],
+"DH": [
+"DH",
+"درهم"
+],
+"Crevettes, calamar, soles, merlan.": [
+"Prawns, squid, sole, whiting.",
+"قمرون، كلامار، صول، نازلي."
+],
+"Friture de Merlans": [
+"Fried Whiting",
+"نازلي مقلي"
+],
+"Friture légère et croustillante.": [
+"Light and crispy.",
+"قلي خفيف ومقرمش."
+],
+"Friture de Soles": [
+"Fried Sole",
+"صول مقلي"
+],
+"Soles dorées à la perfection.": [
+"Sole fried golden to perfection.",
+"صول ذهبي مقلي بإتقان."
+],
+"Friture de Calamars": [
+"Fried Squid",
+"كلامار مقلي"
+],
+"Calamars croustillants, goût marin.": [
+"Crispy squid with a taste of the sea.",
+"كلامار مقرمش بنكهة البحر."
+],
+"Grillade de poissons": [
+"Grilled fish",
+"الحوت المشوي"
+],
+"Servi avec légumes et riz.": [
+"Served with vegetables and rice.",
+"يُقدَّم مع الخضر والأرز."
+],
+"Servie avec légumes et riz.": [
+"Served with vegetables and rice.",
+"يُقدَّم مع الخضر والأرز."
+],
+"Merlan, soles, crevettes, calamars.": [
+"Whiting, sole, prawns, squid.",
+"نازلي، صول، قمرون، كلامار."
+],
+"Saumon Grillé": [
+"Grilled Salmon",
+"سلمون مشوي"
+],
+"Plats de poisson": [
+"Fish dishes",
+"أطباق الحوت"
+],
+"Tajine de Poisson": [
+"Fish Tajine",
+"طاجين الحوت"
+],
+"Maison": [
+"House",
+"طبق البيت"
+],
+"Poisson et légumes à la marocaine (dorade, loup bar ou ombrine).": [
+"Fish and vegetables Moroccan-style (sea bream, sea bass or meagre).",
+"سمك وخضر على الطريقة المغربية (دوراد، قاروص أو كوربين)."
+],
+"Pastilla de Poisson": [
+"Fish Pastilla",
+"بسطيلة الحوت"
+],
+"Fruits de mer, filet de poisson et vermicelles.": [
+"Seafood, fish fillet and vermicelli.",
+"فواكه البحر وفيلي الحوت والشعرية."
+],
+"Fruits de mer et poulet, riz et légumes.": [
+"Seafood and chicken, rice and vegetables.",
+"فواكه البحر والدجاج، أرز وخضر."
+],
+"Tajine Boulette de Merlan": [
+"Whiting Meatball Tajine",
+"طاجين كفتة النازلي"
+],
+"Huile d'olive, ail et sauce tomate.": [
+"Olive oil, garlic and tomato sauce.",
+"زيت الزيتون والثوم وصلصة الطماطم."
+],
+"Soupes & tajines de la mer": [
+"Soups & seafood tajines",
+"حساء وطواجن البحر"
+],
+"Soupe aux Fruits de Mer": [
+"Seafood Soup",
+"حساء فواكه البحر"
+],
+"Surimi, crevettes, calamar, moules, vermicelles, champignon noir, fumet de poisson.": [
+"Surimi, prawns, squid, mussels, vermicelli, black mushroom, fish stock.",
+"سوريمي، قمرون، كلامار، بوزروك، شعرية، فطر أسود ومرق السمك."
+],
+"Soupe de Poisson": [
+"Fish Soup",
+"حساء الحوت"
+],
+"Bisque de crevettes et fumet de poisson.": [
+"Prawn bisque and fish stock.",
+"بيسك القمرون ومرق السمك."
+],
+"Tajine de Calamars": [
+"Squid Tajine",
+"طاجين الكلامار"
+],
+"Calamar, huile d'olive, ail et sauce tomate.": [
+"Squid, olive oil, garlic and tomato sauce.",
+"كلامار، زيت الزيتون، الثوم وصلصة الطماطم."
+],
+"Moules, huile d'olive, ail et sauce tomate.": [
+"Mussels, olive oil, garlic and tomato sauce.",
+"بوزروك، زيت الزيتون، الثوم وصلصة الطماطم."
+],
+"Entrées froides": [
+"Cold starters",
+"مقبلات باردة"
+],
+"Salade Fruits de Mer": [
+"Seafood Salad",
+"سلطة فواكه البحر"
+],
+"Crevette, calamar, moules, surimi, légumes, anchois, laitue et sauce basilic.": [
+"Prawn, squid, mussels, surimi, vegetables, anchovies, lettuce and basil sauce.",
+"قمرون، كلامار، بوزروك، سوريمي، خضر، أنشوبة، خس وصلصة الحبق."
+],
+"Avocat aux Crevettes": [
+"Avocado & Prawns",
+"أفوكادو بالقمرون"
+],
+"Crevettes, avocat, tomate, laitue et sauce.": [
+"Prawns, avocado, tomato, lettuce and sauce.",
+"قمرون، أفوكادو، طماطم، خس وصلصة."
+],
+"Salade Anchois Marinés": [
+"Marinated Anchovy Salad",
+"سلطة الأنشوبة المتبّلة"
+],
+"Filet d'anchois, tomates, olives, oignon, concombre, laitue.": [
+"Anchovy fillets, tomatoes, olives, onion, cucumber, lettuce.",
+"فيلي الأنشوبة، طماطم، زيتون، بصل، خيار، خس."
+],
+"Salade Niçoise": [
+"Niçoise Salad",
+"سلطة نيسواز"
+],
+"Carotte, betterave, pomme de terre, tomate, thon, concombre, œufs, riz, chou, fromage, laitue et sauce.": [
+"Carrot, beetroot, potato, tomato, tuna, cucumber, eggs, rice, cabbage, cheese, lettuce and dressing.",
+"جزر، شمندر، بطاطس، طماطم، تونة، خيار، بيض، أرز، كرنب، جبن، خس وصلصة."
+],
+"Suppléments": [
+"Sides",
+"إضافات"
+],
+"Pain Tafarnout": [
+"Tafarnout Bread",
+"خبز تافرنوت"
+],
+"Pain traditionnel cuit au four.": [
+"Traditional oven-baked bread.",
+"خبز تقليدي مطهو في الفرن."
+],
+"Lentilles": [
+"Lentils",
+"عدس"
+],
+"Frites": [
+"Fries",
+"فريت"
+],
+"Riz": [
+"Rice",
+"أرز"
+],
+"Nos plats beldi": [
+"Our beldi dishes",
+"أطباقنا البلدية"
+],
+"Viande, citron confit, smen et huile d'olive.": [
+"Meat, preserved lemon, smen and olive oil.",
+"لحم، حامض مرقد، سمن وزيت الزيتون."
+],
+"Poulet, lentilles et msemen.": [
+"Chicken, lentils and msemen.",
+"دجاج، عدس ومسمن."
+],
+"Tajine de Viande aux Pruneaux": [
+"Meat Tajine with Prunes",
+"طاجين اللحم بالبرقوق"
+],
+"Viande, pruneaux et amandes.": [
+"Meat, prunes and almonds.",
+"لحم، برقوق ولوز."
+],
+"Tajine Poulet Daghmira": [
+"Chicken Daghmira Tajine",
+"طاجين الدجاج بالدغميرة"
+],
+"Poulet, citron confit, oignons, olives et frites.": [
+"Chicken, preserved lemon, onions, olives and fries.",
+"دجاج، حامض مرقد، بصل، زيتون وفريت."
+],
+"Nos machawi": [
+"Our grills",
+"مشاوينا"
+],
+"Chwa Côtelette": [
+"Grilled Lamb Chops",
+"شوا الكوطليط"
+],
+"Servie avec frites et riz.": [
+"Served with fries and rice.",
+"يُقدَّم مع الفريت والأرز."
+],
+"Chwa Mixte": [
+"Mixed Grill",
+"شوا مشكل"
+],
+"Viande hachée, côtelette et poulet, avec frites et riz.": [
+"Minced meat, chops and chicken, with fries and rice.",
+"كفتة وكوطليط ودجاج، مع الفريت والأرز."
+],
+"Chwa Viande Hachée": [
+"Grilled Kefta",
+"شوا الكفتة"
+],
+"Brochette de Poulet": [
+"Chicken Skewers",
+"قطبان الدجاج"
+],
+"Pizzas, pâtes & émincés": [
+"Pizzas, pasta & stir-fries",
+"بيتزا ومعجنات وإيمانسي"
+],
+"Spaghetti Fruits de Mer": [
+"Seafood Spaghetti",
+"سباغيتي فواكه البحر"
+],
+"Fromage, sauce tomate ou sauce blanche.": [
+"Cheese, tomato or white sauce.",
+"جبن، صلصة الطماطم أو الصلصة البيضاء."
+],
+"Émincé de Poulet": [
+"Chicken Émincé",
+"إيمانسي الدجاج"
+],
+"Poulet, champignons, légumes et riz.": [
+"Chicken, mushrooms, vegetables and rice.",
+"دجاج، فطر، خضر وأرز."
+],
+"Pizza Fruits de Mer": [
+"Seafood Pizza",
+"بيتزا فواكه البحر"
+],
+"Olives, légumes, champignons, fromage et sauce.": [
+"Olives, vegetables, mushrooms, cheese and sauce.",
+"زيتون، خضر، فطر، جبن وصلصة."
+],
+"Pizza Margherita": [
+"Margherita Pizza",
+"بيتزا مارغريتا"
+],
+"Fromage et sauce tomate.": [
+"Cheese and tomato sauce.",
+"جبن وصلصة الطماطم."
+],
+"Sandwichs": [
+"Sandwiches",
+"سندويتشات"
+],
+"Sandwich Mixte + Frites": [
+"Mixed Sandwich + Fries",
+"سندويتش مشكل + فريت"
+],
+"Viande hachée, poulet, laitue, tomates, oignons, fromage et sauce rose.": [
+"Minced meat, chicken, lettuce, tomatoes, onions, cheese and pink sauce.",
+"كفتة، دجاج، خس، طماطم، بصل، جبن وصلصة وردية."
+],
+"Sandwich Viande Hachée + Frites": [
+"Kefta Sandwich + Fries",
+"سندويتش كفتة + فريت"
+],
+"Laitue, tomates, oignons, fromage et sauce rose.": [
+"Lettuce, tomatoes, onions, cheese and pink sauce.",
+"خس، طماطم، بصل، جبن وصلصة وردية."
+],
+"Sandwich Poulet + Frites": [
+"Chicken Sandwich + Fries",
+"سندويتش دجاج + فريت"
+],
+"Hamburger + Frites": [
+"Hamburger + Fries",
+"هامبرغر + فريت"
+],
+"Laitue, tomates et sauce rose.": [
+"Lettuce, tomatoes and pink sauce.",
+"خس، طماطم وصلصة وردية."
+],
+"Burgers & paninis": [
+"Burgers & paninis",
+"برغر وبانيني"
+],
+"Panini Fruits de Mer + Frites": [
+"Seafood Panini + Fries",
+"بانيني فواكه البحر + فريت"
+],
+"Fromage et sauce rose.": [
+"Cheese and pink sauce.",
+"جبن وصلصة وردية."
+],
+"Cheeseburger + Frites": [
+"Cheeseburger + Fries",
+"تشيز برغر + فريت"
+],
+"Fromage, laitue, tomates et sauce rose.": [
+"Cheese, lettuce, tomatoes and pink sauce.",
+"جبن، خس، طماطم وصلصة وردية."
+],
+"Panini Viande Hachée + Frites": [
+"Kefta Panini + Fries",
+"بانيني كفتة + فريت"
+],
+"Panini Poulet + Frites": [
+"Chicken Panini + Fries",
+"بانيني دجاج + فريت"
+],
+"Desserts": [
+"Desserts",
+"حلويات"
+],
+"Salade de Fruits": [
+"Fruit Salad",
+"سلطة فواكه"
+],
+"Fruits frais de saison.": [
+"Fresh seasonal fruit.",
+"فواكه طازجة من الموسم."
+],
+"Crème Caramel": [
+"Crème Caramel",
+"كريم كراميل"
+],
+"Douce et fondante.": [
+"Smooth and melting.",
+"ناعمة وذائبة."
+],
+"Crème Brûlée": [
+"Crème Brûlée",
+"كريم بروليه"
+],
+"Crème onctueuse, fine couche caramélisée.": [
+"Creamy custard with a thin caramelised top.",
+"كريمة ناعمة بطبقة رقيقة من الكراميل."
+],
+"Mousse au Chocolat": [
+"Chocolate Mousse",
+"موس الشوكولاتة"
+],
+"Légère et aérienne.": [
+"Light and airy.",
+"خفيفة وهشّة."
+],
+"Boissons": [
+"Drinks",
+"مشروبات"
+],
+"Jus Frais": [
+"Fresh Juice",
+"عصير طازج"
+],
+"Selon disponibilité.": [
+"Subject to availability.",
+"حسب التوفر."
+],
+"Café Marocain aux Épices": [
+"Spiced Moroccan Coffee",
+"قهوة مغربية بالتوابل"
+],
+"Café traditionnel parfumé aux épices.": [
+"Traditional coffee scented with spices.",
+"قهوة تقليدية معطّرة بالتوابل."
+],
+"Thé à la Marocaine": [
+"Moroccan Tea",
+"أتاي مغربي"
+],
+"Servi bien chaud.": [
+"Served piping hot.",
+"يُقدَّم ساخناً."
+],
+"Limonade": [
+"Lemonade",
+"ليموناضة"
+],
+"Fraîche et désaltérante.": [
+"Cool and refreshing.",
+"منعشة وباردة."
+],
+"Prix en dirhams (DH).": [
+"Prices in Moroccan dirhams (DH).",
+"الأسعار بالدرهم المغربي."
+],
+"Dans nos assiettes": [
+"On our plates",
+"من أطباقنا"
+],
+"Quelques plats sortis de notre cuisine. Touchez une photo pour l'agrandir.": [
+"A few dishes fresh from our kitchen. Tap a photo to enlarge it.",
+"بعض الأطباق من مطبخنا. اضغط على الصورة لتكبيرها."
+],
+"Plateau de la mer": [
+"Seafood platter",
+"صينية البحر"
+],
+"Friture & machwi": [
+"Fried & grilled",
+"مقلي ومشوي"
+],
+"Dorade grillée": [
+"Grilled sea bream",
+"دوراد مشوي"
+],
+"Grillades du jour": [
+"Today's grills",
+"مشويات اليوم"
+],
+"Poisson du jour": [
+"Catch of the day",
+"حوت اليوم"
+],
+"Avis clients": [
+"Guest reviews",
+"آراء الزبائن"
+],
+"128 avis sur Google Maps": [
+"128 reviews on Google Maps",
+"128 تقييماً على خرائط Google"
+],
+"Laisser un avis": [
+"Leave a review",
+"اترك تقييمك"
+],
+"Venez vous attabler": [
+"Come and join us",
+"تفضّلوا بزيارتنا"
+],
+"À deux pas de Diour Jamaa, dans le quartier de Qbibat à Rabat.": [
+"A short walk from Diour Jamaa, in the Qbibat district of Rabat.",
+"على بُعد خطوات من ديور الجامع، في حي القبيبات بالرباط."
+],
+"Adresse": [
+"Address",
+"العنوان"
+],
+"Réservations": [
+"Bookings",
+"الحجز"
+],
+"Horaires": [
+"Opening hours",
+"أوقات العمل"
+],
+"Services": [
+"Services",
+"الخدمات"
+],
+"Itinéraire": [
+"Directions",
+"الاتجاهات"
+],
+"Appeler": [
+"Call",
+"اتصل"
+],
+"Réservation": [
+"Booking",
+"الحجز"
+],
+"Une table pour ce soir ?": [
+"A table for tonight?",
+"طاولة لهذا المساء؟"
+],
+"Appelez-nous ou écrivez-nous sur WhatsApp : on vous réserve une place et le meilleur poisson du jour.": [
+"Call us or message us on WhatsApp: we'll save you a seat and the best catch of the day.",
+"اتصلوا بنا أو راسلونا على واتساب: نحجز لكم مكاناً وأفضل سمك اليوم."
+],
+"WhatsApp 06 02 77 83 25": [
+"WhatsApp 06 02 77 83 25",
+"واتساب 06 02 77 83 25"
+],
+"Restaurant à la marocaine spécialisé dans le poisson et les fruits de mer, avec les plats populaires beldi qu'on aime partager.": [
+"A Moroccan restaurant specialising in fish and seafood, with the popular beldi dishes we love to share.",
+"مطعم مغربي متخصص في السمك وفواكه البحر، مع الأطباق الشعبية البلدية التي نحب مشاركتها."
+],
+"Navigation": [
+"Navigation",
+"روابط"
+],
+"Contact": [
+"Contact",
+"اتصل بنا"
+],
+"5 Rue al Inde, Diour Jamaa": [
+"5 Rue al Inde, Diour Jamaa",
+"5 زنقة الهند، ديور الجامع"
+],
+"Qbibat – Rabat": [
+"Qbibat – Rabat",
+"القبيبات – الرباط"
+],
+"Restaurant Riad Lhout · Rabat": [
+"Riad Lhout Restaurant · Rabat",
+"مطعم رياض الحوت · الرباط"
+],
+"Ouvrir le menu": [
+"Open menu",
+"فتح القائمة"
+],
+"Fermer": [
+"Close",
+"إغلاق"
+],
+"Avis précédent": [
+"Previous review",
+"الرأي السابق"
+],
+"Avis suivant": [
+"Next review",
+"الرأي التالي"
+],
+"Catégories du menu": [
+"Menu categories",
+"أقسام القائمة"
+],
+"Aperçu de la photo": [
+"Photo preview",
+"معاينة الصورة"
+],
+"Captures d'avis clients": [
+"Guest review screenshots",
+"صور آراء الزبائن"
+],
+"Riad Lhout — accueil": [
+"Riad Lhout — home",
+"رياض الحوت — الرئيسية"
+],
+"Paella aux fruits de mer": [
+"Seafood paella",
+"بايلا بفواكه البحر"
+],
+"Friture et grillade mixte": [
+"Mixed fried and grilled fish",
+"حوت مقلي ومشوي مشكل"
+],
+"Table de grillades de poisson": [
+"Table of grilled fish",
+"مائدة مشويات الحوت"
+],
+"Poisson plat grillé": [
+"Grilled flatfish",
+"حوت مسطّح مشوي"
+],
+"Langue": [
+"Language",
+"اللغة"
+]
+};
+    const I18N_META = {"fr": ["Riad Lhout — Restaurant de poisson à la marocaine · Rabat", null], "en": ["Riad Lhout — Moroccan seafood restaurant · Rabat", "Riad Lhout, a Moroccan restaurant specialising in fish and seafood in Qbibat, Rabat: fried fish, machwi grills, seafood tajines, fish pastilla and beldi dishes. Menu, photos, reviews and location."], "ar": ["رياض الحوت — مطعم السمك على الطريقة المغربية · الرباط", "رياض الحوت، مطعم مغربي متخصص في السمك وفواكه البحر بحي القبيبات في الرباط: قلي، حوت مشوي، طواجن البحر، بسطيلة الحوت وأطباق بلدية. القائمة، الصور، الآراء والموقع."]};
+    (function(){
+      const nodes = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => n.parentElement.closest("script,style,svg") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+      });
+      let n;
+      while ((n = walker.nextNode())) {
+        const key = n.nodeValue.replace(/\s+/g, " ").trim();
+        if (key && I18N[key]) nodes.push({ n, raw: n.nodeValue, key, lead: n.nodeValue.match(/^\s*/)[0], trail: n.nodeValue.match(/\s*$/)[0] });
+      }
+      const attrs = [];
+      document.querySelectorAll("[alt],[aria-label]").forEach(el => {
+        ["alt", "aria-label"].forEach(a => {
+          const v = el.getAttribute(a);
+          if (v && I18N[v]) attrs.push({ el, a, v });
+        });
+      });
+      const metaDesc = document.querySelector('meta[name="description"]');
+      const frDesc = metaDesc.content;
+      const buttons = document.querySelectorAll(".lang-switch button");
+
+      function setLang(lang) {
+        if (!["fr", "en", "ar"].includes(lang)) lang = "fr";
+        const i = lang === "en" ? 0 : lang === "ar" ? 1 : -1;
+        nodes.forEach(o => { o.n.nodeValue = i < 0 ? o.raw : o.lead + I18N[o.key][i] + o.trail; });
+        attrs.forEach(o => o.el.setAttribute(o.a, i < 0 ? o.v : I18N[o.v][i]));
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.title = I18N_META[lang][0];
+        metaDesc.content = I18N_META[lang][1] || frDesc;
+        buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+        try { localStorage.setItem("riadlhout-lang", lang); } catch (e) {}
+      }
+      buttons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+      let start = new URLSearchParams(location.search).get("lang");
+      if (!start) { try { start = localStorage.getItem("riadlhout-lang"); } catch (e) {} }
+      if (start && start !== "fr") setLang(start);
+    })();
+  </script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // En-tête : ombre au défilement
+    const header = document.getElementById("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Menu mobile
+    const burger = document.getElementById("burger");
+    const links = document.getElementById("menuLinks");
+    burger.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open);
+    });
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      links.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    }));
+
+    // Onglets de la carte
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => {
+        t.setAttribute("aria-selected", "false");
+        document.getElementById(t.getAttribute("aria-controls")).classList.remove("active");
+      });
+      tab.setAttribute("aria-selected", "true");
+      document.getElementById(tab.getAttribute("aria-controls")).classList.add("active");
+    }));
+
+    // Galerie : visionneuse
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    document.querySelectorAll(".g-item").forEach(item => item.addEventListener("click", () => {
+      lbImg.src = item.dataset.full;
+      lbImg.alt = item.querySelector("img").alt;
+      lb.classList.add("open");
+    }));
+    const closeLB = () => lb.classList.remove("open");
+    document.getElementById("lbClose").addEventListener("click", closeLB);
+    lb.addEventListener("click", e => { if (e.target === lb) closeLB(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLB(); });
+
+    // Carrousel des avis
+    const slides = document.getElementById("slides");
+    const dotsWrap = document.getElementById("dots");
+    const count = slides.children.length;
+    let idx = 0, timer;
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement("button");
+      d.className = "dot";
+      d.setAttribute("aria-label", "Avis " + (i + 1));
+      d.addEventListener("click", () => { goTo(i); restart(); });
+      dotsWrap.appendChild(d);
+    }
+    function goTo(i) {
+      idx = (i + count) % count;
+      slides.style.transform = `translateX(-${idx * 100}%)`;
+      [...dotsWrap.children].forEach((d, j) => d.classList.toggle("active", j === idx));
+    }
+    function restart() { clearInterval(timer); timer = setInterval(() => goTo(idx + 1), 5000); }
+    document.getElementById("prev").addEventListener("click", () => { goTo(idx - 1); restart(); });
+    document.getElementById("next").addEventListener("click", () => { goTo(idx + 1); restart(); });
+    goTo(0); restart();
+
+    // Apparition au défilement
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

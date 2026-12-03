@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحويل الرابط إلى رمز QR</title>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f4f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            max-width: 300px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #qrcode {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #downloadButton {
+            display: none;
+            margin-top: 20px;
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+    <h1>تحويل الرابط إلى رمز QR</h1>
+    <input type="text" id="urlInput" placeholder="أدخل الرابط هنا">
+    <button id="generateButton">إنشاء رمز QR</button>
+    <button id="downloadButton">تحميل كصورة PNG</button>
+    <div id="qrcode"></div>
+
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <script>
+        const generateButton = document.getElementById('generateButton');
+        const downloadButton = document.getElementById('downloadButton');
+        const qrcodeDiv = document.getElementById('qrcode');
+        
+        generateButton.addEventListener('click', function() {
+            const url = document.getElementById('urlInput').value;
+            qrcodeDiv.innerHTML = ''; // مسح أي رمز QR موجود مسبقاً
+
+            if (url) {
+                // إنشاء رمز QR
+                new QRCode(qrcodeDiv, {
+                    text: url,
+                    width: 500,
+                    height: 500,
+                    correctLevel: QRCode.CorrectLevel.L // مستوى تصحيح الأخطاء
+                });
+
+                // إظهار زر التحميل
+                downloadButton.style.display = 'inline';
+            } else {
+                alert('يرجى إدخال رابط.');
+            }
+        });
+
+        downloadButton.addEventListener('click', function() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const tempCanvas = document.createElement('canvas');
+                const ctx = tempCanvas.getContext('2d');
+
+                // تعيين أبعاد الصورة 1000x1000
+                tempCanvas.width = 1000;
+                tempCanvas.height = 1000;
+
+                // رسم رمز QR في منتصف canvas الجديدة
+                ctx.fillStyle = 'rgba(0, 0, 0, 0)'; // خلفية شفافة
+                ctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+                ctx.drawImage(canvas, (tempCanvas.width - canvas.width) / 2, (tempCanvas.height - canvas.height) / 2);
+
+                // تحميل الصورة كـ PNG
+                const link = document.createElement('a');
+                link.href = tempCanvas.toDataURL('image/png');
+                link.download = 'qrcode.png';
+                link.click();
+            } else {
+                alert('يرجى إنشاء رمز QR أولاً.');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Mehdi Wahbi</title>
+  <meta name="description" content="The gallery of Mehdi Wahbi — graphic design, video, drawing and photography." />
+  <meta name="theme-color" content="#05070f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var l = localStorage.getItem("wm-lang") || "en", th = localStorage.getItem("wm-theme") || "dark";
+      document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      document.documentElement.dataset.theme = th;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261101b" />
+</head>
+<body data-page="work">
+  <main>
+
+    <section class="page-hero">
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="container">
+        <span class="eyebrow intro-up">( 03 ) — The Gallery</span>
+        <h1 class="page-title">
+          <span class="line"><span class="word">My work,</span></span>
+          <span class="line"><span class="word outline">on display</span></span>
+        </h1>
+        <p class="page-lead intro-up">Every piece here was designed, edited, drawn or shot by me. Pick a room and take a walk.</p>
+      </div>
+    </section>
+
+    <section class="section section--top-0">
+      <div class="container">
+        <div class="work__nav intro-up" id="workNav"><!-- category chips, built from js/data.js --></div>
+        <p class="work__crumb intro-up" id="workCrumb"></p>
+        <div class="work__grid" id="workGrid"><!-- filled from js/data.js --></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js?v=20261101b"></script>
+  <script src="js/works.js?v=20261101b"></script>
+  <script src="js/i18n.js?v=20261101b"></script>
+  <script src="js/main.js?v=20261101b"></script>
+</body>
+</html>

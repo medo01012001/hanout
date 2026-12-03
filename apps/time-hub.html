@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neo Time Hub — City / Timer / Countdown</title>
+
+  <style>
+    :root{
+      --bg0:#050711;
+      --bg1:#070b1a;
+      --glass: rgba(255,255,255,.06);
+      --glass2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.12);
+      --stroke2: rgba(255,255,255,.18);
+      --txt:#eaf0ff;
+      --muted:#93a3c8;
+
+      --cyan:#39d5ff;
+      --violet:#8b5cff;
+      --green:#41f7b3;
+      --pink:#ff4fd1;
+      --red:#ff5b7b;
+      --yellow:#ffd46b;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--txt);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background:
+        radial-gradient(900px 500px at 15% 15%, rgba(57,213,255,.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 25%, rgba(139,92,255,.20), transparent 60%),
+        radial-gradient(800px 500px at 40% 90%, rgba(65,247,179,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:20px;
+      overflow-x:hidden;
+    }
+
+    /* subtle animated grid */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      opacity:.08;
+      mask-image: radial-gradient(closest-side at 50% 35%, #000 0%, transparent 75%);
+      pointer-events:none;
+      transform: translateZ(0);
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{
+      0%{transform:translate(0,0)}
+      100%{transform:translate(-46px,-46px)}
+    }
+
+    .wrap{
+      width:min(980px,100%);
+      display:grid;
+      gap:14px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      border-radius:18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid var(--stroke);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .brand .title{
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.2) 35%, transparent 70%),
+                  linear-gradient(135deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 18px rgba(57,213,255,.55), 0 0 28px rgba(139,92,255,.35);
+    }
+    .brand .sub{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .tabs{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-start;
+    }
+
+    .tab{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color:var(--txt);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.2s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .tab:hover{
+      transform: translateY(-1px);
+      border-color: var(--stroke2);
+      background: rgba(255,255,255,.08);
+    }
+    .tab.active{
+      border-color: rgba(57,213,255,.55);
+      background: linear-gradient(135deg, rgba(57,213,255,.14), rgba(139,92,255,.12));
+      box-shadow: 0 0 0 4px rgba(57,213,255,.10);
+    }
+    .tab .icon{
+      width:26px;height:26px;border-radius:10px;
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .panel{
+      border-radius:22px;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid var(--stroke);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 30px 90px rgba(0,0,0,.42);
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(600px 220px at 20% 10%, rgba(57,213,255,.18), transparent 60%),
+                  radial-gradient(600px 220px at 80% 20%, rgba(139,92,255,.16), transparent 60%),
+                  radial-gradient(520px 220px at 60% 110%, rgba(65,247,179,.10), transparent 60%);
+      pointer-events:none;
+      opacity:.85;
+    }
+    .panel > *{ position:relative; z-index:1; }
+
+    .panelHead{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .panelHead h2{
+      margin:0;
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color: rgba(234,240,255,.95);
+    }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    @media (max-width: 820px){
+      .grid2{grid-template-columns: 1fr;}
+      .tabs{justify-content:stretch}
+      .tab{flex:1; justify-content:center}
+    }
+
+    label{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    input{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(8,12,26,.72);
+      color:var(--txt);
+      outline:none;
+      transition:.15s ease;
+    }
+    input:focus{
+      border-color: rgba(57,213,255,.55);
+      box-shadow: 0 0 0 4px rgba(57,213,255,.12);
+    }
+
+    .btn{
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      padding:12px 14px;
+      border-radius:14px;
+      transition:.18s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.20); }
+
+    .btnPrimary{
+      border-color: rgba(57,213,255,.45);
+      background: linear-gradient(135deg, rgba(57,213,255,.18), rgba(139,92,255,.14));
+      box-shadow: 0 0 0 4px rgba(57,213,255,.08);
+    }
+    .btnPrimary:hover{ box-shadow: 0 0 0 6px rgba(57,213,255,.12); }
+
+    .btnDanger{
+      border-color: rgba(255,91,123,.35);
+      background: rgba(255,91,123,.12);
+    }
+
+    .kpi{
+      display:grid;
+      gap:10px;
+    }
+    .timeBig{
+      font-size:46px;
+      font-weight:900;
+      letter-spacing:1px;
+      font-variant-numeric: tabular-nums;
+      margin:0;
+      text-shadow: 0 0 28px rgba(57,213,255,.12);
+    }
+    .small{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      font-size:12px;
+      color: rgba(234,240,255,.92);
+      width:fit-content;
+    }
+    .ok{
+      color: rgba(65,247,179,.95);
+      font-weight:700;
+    }
+    .warn{
+      color: rgba(255,212,107,.95);
+      font-weight:700;
+    }
+    .err{
+      color: rgba(255,91,123,.95);
+      font-weight:700;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+
+    .only{
+      display:none;
+      animation: pop .18s ease both;
+    }
+    .only.active{
+      display:block;
+    }
+    @keyframes pop{
+      from{opacity:0; transform:translateY(8px) scale(.99)}
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+
+    .footerTip{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid rgba(255,255,255,.10);
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(234,240,255,.92);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="title">
+          <span class="dot"></span>
+          Neo Time Hub
+          <span class="badge">City • Timer • Countdown</span>
+        </div>
+        <div class="sub">واجهة خفيفة + موديرن — كتبيّن غير اللي محتاج دابا</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-target="city">
+          <span class="icon">⏰</span> City Time
+        </button>
+        <button class="tab" data-target="timer">
+          <span class="icon">⏱️</span> Timer
+        </button>
+        <button class="tab" data-target="countdown">
+          <span class="icon">⏳</span> Countdown
+        </button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <!-- CITY -->
+      <section id="city" class="only active">
+        <div class="panelHead">
+          <h2>⏰ الوقت الحالي ديال المدينة</h2>
+          <span class="badge">بلا API • كيعتمد على Timezone</span>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label>كتب المدينة (كاينين مدن المغرب كاملين فالإقتراحات) — ولا كتب Timezone مباشرة (مثال: Europe/Paris)</label>
+            <div class="row">
+              <input id="cityInput" list="moroccoCities" placeholder="Temara / Rabat / Casablanca / Marrakech ..." />
+              <button class="btn btnPrimary" id="btnCity">عرض الوقت</button>
+            </div>
+
+            <datalist id="moroccoCities">
+              <option value="Temara"></option>
+              <option value="Rabat"></option>
+              <option value="Casablanca"></option>
+              <option value="Sale"></option>
+              <option value="Kenitra"></option>
+              <option value="Skhirat"></option>
+              <option value="Ain Atiq"></option>
+              <option value="Harhoura"></option>
+              <option value="Mohammedia"></option>
+              <option value="Settat"></option>
+              <option value="Berrechid"></option>
+              <option value="Benslimane"></option>
+              <option value="El Jadida"></option>
+              <option value="Safi"></option>
+              <option value="Marrakech"></option>
+              <option value="Agadir"></option>
+              <option value="Essaouira"></option>
+              <option value="Ouarzazate"></option>
+              <option value="Tiznit"></option>
+              <option value="Taroudant"></option>
+              <option value="Fes"></option>
+              <option value="Meknes"></option>
+              <option value="Ifrane"></option>
+              <option value="Sefrou"></option>
+              <option value="Taza"></option>
+              <option value="Oujda"></option>
+              <option value="Nador"></option>
+              <option value="Berkane"></option>
+              <option value="Jerada"></option>
+              <option value="Tanger"></option>
+              <option value="Tetouan"></option>
+              <option value="Chefchaouen"></option>
+              <option value="Larache"></option>
+              <option value="Al Hoceima"></option>
+              <option value="Ksar El Kebir"></option>
+              <option value="Khemisset"></option>
+              <option value="Khouribga"></option>
+              <option value="Beni Mellal"></option>
+              <option value="Azilal"></option>
+              <option value="Errachidia"></option>
+              <option value="Laayoune"></option>
+              <option value="Dakhla"></option>
+              <option value="Guelmim"></option>
+              <option value="Tan-Tan"></option>
+            </datalist>
+
+            <div class="footerTip">
+              <div>Tip: إلا بغيتي مدينة عالمية، كتب timezone بحال <span class="kbd">America/New_York</span></div>
+              <div>Enter = عرض الوقت</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="pill" id="tzPill">Timezone: —</div>
+            <p class="timeBig" id="cityTime">--:--:--</p>
+            <div class="small" id="cityDate">—</div>
+            <div class="small" id="cityStatus">كتب المدينة وضغط “عرض الوقت”.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMER -->
+      <section id="timer" class="only">
+        <div class="panelHead">
+          <h2>⏱️ Timer (Stopwatch)</h2>
+          <span class="badge">دقيق • سريع</span>
+        </div>
+
+        <p class="timeBig" id="timerDisplay">00:00:00</p>
+
+        <div class="row" style="margin-top:10px">
+          <button class="btn btnPrimary" id="timerStart">Start</button>
+          <button class="btn" id="timerPause">Pause</button>
+          <button class="btn btnDanger" id="timerReset">Reset</button>
+        </div>
+
+        <div class="small" id="timerStatus" style="margin-top:10px">جاهز.</div>
+      </section>
+
+      <!-- COUNTDOWN -->
+      <section id="countdown" class="only">
+        <div class="panelHead">
+          <h2>⏳ Countdown (عدّ تنازلي)</h2>
+          <span class="badge">دقائق + ثواني</span>
+        </div>
+
+        <div class="split">
+          <div>
+            <label>Minutes</label>
+            <input id="cdMin" type="number" min="0" placeholder="0" />
+          </div>
+          <div>
+            <label>Seconds</label>
+            <input id="cdSec" type="number" min="0" max="59" placeholder="0" />
+          </div>
+        </div>
+
+        <p class="timeBig" id="cdDisplay" style="margin-top:10px">00:00</p>
+
+        <div class="row" style="margin-top:10px">
+          <button class="btn btnPrimary" id="cdStart">Start</button>
+          <button class="btn" id="cdPause">Pause</button>
+          <button class="btn btnDanger" id="cdReset">Reset</button>
+        </div>
+
+        <div class="small" id="cdStatus" style="margin-top:10px">دخل الوقت اللي بغيتي و Start.</div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // ---------------- Tabs (show one, hide others) ----------------
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll(".only");
+
+    function show(target){
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.target === target));
+      sections.forEach(s => s.classList.toggle("active", s.id === target));
+    }
+
+    tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.target)));
+
+    // ---------------- Helpers ----------------
+    const pad2 = n => String(n).padStart(2,"0");
+    const norm = (s) => (s||"")
+      .trim()
+      .toLowerCase()
+      .replace(/[’'"]/g,"")
+      .replace(/\s+/g," ")
+      .replace(/[àáâä]/g,"a")
+      .replace(/[èéêë]/g,"e")
+      .replace(/[ìíîï]/g,"i")
+      .replace(/[òóôö]/g,"o")
+      .replace(/[ùúûü]/g,"u")
+      .replace(/ç/g,"c");
+
+    // ---------------- City Time (Offline using Intl) ----------------
+    const cityInput = document.getElementById("cityInput");
+    const btnCity = document.getElementById("btnCity");
+    const cityTimeEl = document.getElementById("cityTime");
+    const cityDateEl = document.getElementById("cityDate");
+    const cityStatus = document.getElementById("cityStatus");
+    const tzPill = document.getElementById("tzPill");
+
+    let cityTick = null;
+
+    // جميع مدن المغرب -> نفس الـ timezone
+    const MOROCCO_TZ = "Africa/Casablanca";
+
+    // لائحة مدن المغرب (مع synonyms باش حتى لو كتبتي بطرق مختلفة يتعرف)
+    const MOROCCO_CITIES = new Set([
+      "temara","témara","rabat","casablanca","sale","salé","kenitra","kénitra","skhirat","skhirat-temara",
+      "ain atiq","harhoura","mohammedia","settat","berrechid","benslimane","el jadida","safi",
+      "marrakech","agadir","essaouira","ouarzazate","tiznit","taroudant",
+      "fes","fès","meknes","meknès","ifrane","sefrou","taza",
+      "oujda","nador","berkane","jerada",
+      "tanger","tangier","tetouan","tétouan","chefchaouen","larache","al hoceima","k sar el kebir","ksar el kebir",
+      "khemisset","khouribga","beni mellal","azilal","errachidia",
+      "laayoune","laayoun","dakhla","guelmim","tan tan","tantan"
+    ]);
+
+    function formatInTZ(tz){
+      // time
+      const t = new Intl.DateTimeFormat("en-GB", {
+        timeZone: tz, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false
+      }).format(new Date());
+
+      // date
+      const d = new Intl.DateTimeFormat("en-GB", {
+        timeZone: tz, weekday:"short", year:"numeric", month:"short", day:"2-digit"
+      }).format(new Date());
+
+      return { time: t, date: d };
+    }
+
+    function startCityClock(tz){
+      if(cityTick) clearInterval(cityTick);
+
+      const render = () => {
+        const out = formatInTZ(tz);
+        cityTimeEl.textContent = out.time;
+        cityDateEl.textContent = out.date;
+      };
+
+      render();
+      cityTick = setInterval(render, 1000);
+    }
+
+    function detectTZ(input){
+      const raw = (input||"").trim();
+      const k = norm(raw);
+
+      // إذا كتب timezone مباشرة
+      if(raw.includes("/")) return raw;
+
+      // إذا مدينة مغربية
+      if(MOROCCO_CITIES.has(k)) return MOROCCO_TZ;
+
+      // إذا ماعرفناش
+      return null;
+    }
+
+    function loadCity(){
+      const val = cityInput.value;
+      if(!val.trim()){
+        cityStatus.innerHTML = 'دخل مدينة. <span class="warn">⚠️</span>';
+        return;
+      }
+
+      const tz = detectTZ(val);
+      if(!tz){
+        tzPill.textContent = "Timezone: —";
+        cityTimeEl.textContent = "--:--:--";
+        cityDateEl.textContent = "—";
+        cityStatus.innerHTML = 'ماعرفتش هاد المدينة… كتب Timezone بحال <span class="kbd">Europe/Paris</span> <span class="err">✖</span>';
+        return;
+      }
+
+      // test timezone validity (will throw if invalid)
+      try{
+        formatInTZ(tz);
+      }catch(e){
+        tzPill.textContent = "Timezone: —";
+        cityStatus.innerHTML = 'Timezone ماصالحش. مثال صحيح: <span class="kbd">America/New_York</span> <span class="err">✖</span>';
+        return;
+      }
+
+      tzPill.textContent = `Timezone: ${tz}`;
+      startCityClock(tz);
+
+      if(tz === MOROCCO_TZ && !val.includes("/")){
+        cityStatus.innerHTML = 'مدينة مغربية ✅';
+      } else {
+        cityStatus.innerHTML = 'خدام ✅';
+      }
+    }
+
+    btnCity.addEventListener("click", loadCity);
+    cityInput.addEventListener("keydown", (e)=>{ if(e.key==="Enter") loadCity(); });
+
+    // ---------------- Timer (Stopwatch) ----------------
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerStatus = document.getElementById("timerStatus");
+    const timerStart = document.getElementById("timerStart");
+    const timerPause = document.getElementById("timerPause");
+    const timerReset = document.getElementById("timerReset");
+
+    let tInterval = null;
+    let tStartAt = 0;
+    let tElapsed = 0;
+
+    function fmtHMS(ms){
+      const total = Math.floor(ms/1000);
+      const h = Math.floor(total/3600);
+      const m = Math.floor((total%3600)/60);
+      const s = total%60;
+      return `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+    }
+    function timerRender(){
+      const now = Date.now();
+      const ms = tElapsed + (tInterval ? (now - tStartAt) : 0);
+      timerDisplay.textContent = fmtHMS(ms);
+    }
+
+    timerStart.addEventListener("click", ()=>{
+      if(tInterval) return;
+      tStartAt = Date.now();
+      tInterval = setInterval(timerRender, 180);
+      timerStatus.innerHTML = 'Running <span class="ok">●</span>';
+    });
+
+    timerPause.addEventListener("click", ()=>{
+      if(!tInterval) return;
+      tElapsed += Date.now() - tStartAt;
+      clearInterval(tInterval);
+      tInterval = null;
+      timerRender();
+      timerStatus.innerHTML = 'Paused <span class="warn">Ⅱ</span>';
+    });
+
+    timerReset.addEventListener("click", ()=>{
+      if(tInterval){ clearInterval(tInterval); tInterval=null; }
+      tStartAt = 0; tElapsed = 0;
+      timerRender();
+      timerStatus.innerHTML = 'Reset <span class="ok">✓</span>';
+    });
+
+    timerRender();
+
+    // ---------------- Countdown ----------------
+    const cdMin = document.getElementById("cdMin");
+    const cdSec = document.getElementById("cdSec");
+    const cdDisplay = document.getElementById("cdDisplay");
+    const cdStatus = document.getElementById("cdStatus");
+    const cdStart = document.getElementById("cdStart");
+    const cdPause = document.getElementById("cdPause");
+    const cdReset = document.getElementById("cdReset");
+
+    let cdInterval = null;
+    let cdRemaining = 0;
+
+    function fmtMS(sec){
+      sec = Math.max(0, Math.floor(sec));
+      const m = Math.floor(sec/60);
+      const s = sec%60;
+      return `${pad2(m)}:${pad2(s)}`;
+    }
+    function cdRender(){
+      cdDisplay.textContent = fmtMS(cdRemaining);
+    }
+
+    function beep(){
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.value = 880;
+        g.gain.value = 0.06;
+        o.start();
+        setTimeout(()=>{ o.stop(); ctx.close(); }, 220);
+      }catch(e){}
+    }
+
+    cdStart.addEventListener("click", ()=>{
+      if(cdInterval) return;
+
+      if(cdRemaining <= 0){
+        const m = Math.max(0, parseInt(cdMin.value||"0",10));
+        const s = Math.max(0, parseInt(cdSec.value||"0",10));
+        cdRemaining = (m*60) + s;
+      }
+
+      if(cdRemaining <= 0){
+        cdStatus.innerHTML = 'دخل وقت صحيح <span class="err">✖</span>';
+        cdRender();
+        return;
+      }
+
+      cdStatus.innerHTML = 'Running <span class="ok">●</span>';
+      cdRender();
+
+      cdInterval = setInterval(()=>{
+        cdRemaining--;
+        cdRender();
+        if(cdRemaining <= 0){
+          clearInterval(cdInterval);
+          cdInterval = null;
+          cdRemaining = 0;
+          cdRender();
+          cdStatus.innerHTML = 'سالا ✅';
+          beep();
+        }
+      }, 1000);
+    });
+
+    cdPause.addEventListener("click", ()=>{
+      if(!cdInterval) return;
+      clearInterval(cdInterval);
+      cdInterval = null;
+      cdStatus.innerHTML = 'Paused <span class="warn">Ⅱ</span>';
+    });
+
+    cdReset.addEventListener("click", ()=>{
+      if(cdInterval){ clearInterval(cdInterval); cdInterval=null; }
+      cdRemaining = 0;
+      cdRender();
+      cdStatus.innerHTML = 'Reset <span class="ok">✓</span>';
+    });
+
+    cdRender();
+
+    // default: show morocco time immediately (nice)
+    cityInput.value = "Temara";
+    loadCity();
+  </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNG to WEBP Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f4f8ff, #ffffff);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff;
+            border: 2px dashed #ff6f61;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 700px;
+            transition: background 0.3s ease;
+        }
+
+        .container:hover {
+            background: #f9f9ff;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        p {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        label {
+            display: inline-block;
+            padding: 15px 25px;
+            font-size: 16px;
+            color: #ffffff;
+            background: linear-gradient(to right, #ff6f61, #ff3d00);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        label:hover {
+            background: linear-gradient(to right, #ff3d00, #ff6f61);
+        }
+
+        .drag-area {
+            border: 2px dashed #ff6f61;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .drag-area:hover {
+            background: #f4f8ff;
+            color: #333;
+        }
+
+        select {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: linear-gradient(to right, #ff6f61, #ff3d00);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .output {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .output img {
+            max-width: 150px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .bulk-download-btn {
+            margin-top: 20px;
+            background: linear-gradient(to right, #ff6f61, #ff3d00);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .bulk-download-btn:hover {
+            background: linear-gradient(to left, #ff6f61, #ff3d00);
+        }
+
+        .output-item {
+            margin-bottom: 20px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>PNG to WEBP Converter</h1>
+        <p>Convert PNG to WEBP online for free. Drag & drop your images or click to select files.</p>
+        <div class="drag-area" id="dragArea">
+            Drag & Drop Images Here or <label for="imageInput">Select Images</label>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" multiple>
+        <select id="formatSelect">
+            <option value="image/webp">WEBP</option>
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPG</option>
+        </select>
+        <button id="convertBtn">Convert Images</button>
+        <div class="output" id="output"></div>
+        <button id="bulkDownloadBtn" class="bulk-download-btn" style="display:none;">Download All as ZIP</button>
+    </div>
+
+    <script>
+        const dragArea = document.getElementById('dragArea');
+        const imageInput = document.getElementById('imageInput');
+        const formatSelect = document.getElementById('formatSelect');
+        const convertBtn = document.getElementById('convertBtn');
+        const outputDiv = document.getElementById('output');
+        const bulkDownloadBtn = document.getElementById('bulkDownloadBtn');
+
+        let convertedImages = [];
+
+        dragArea.addEventListener('click', () => {
+            imageInput.click();
+        });
+
+        dragArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dragArea.style.background = '#f4f8ff';
+        });
+
+        dragArea.addEventListener('dragleave', () => {
+            dragArea.style.background = '';
+        });
+
+        dragArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dragArea.style.background = '';
+            imageInput.files = e.dataTransfer.files;
+        });
+
+        convertBtn.addEventListener('click', () => {
+            const files = imageInput.files;
+            const selectedFormat = formatSelect.value;
+
+            if (!files.length) {
+                alert('Please select at least one image file.');
+                return;
+            }
+
+            convertedImages = [];
+            outputDiv.innerHTML = '';
+
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.src = reader.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        ctx.drawImage(img, 0, 0);
+
+                        canvas.toBlob(blob => {
+                            const imageURL = URL.createObjectURL(blob);
+                            convertedImages.push({ url: imageURL, name: `converted-image-${index + 1}.${selectedFormat.split('/')[1]}` });
+
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'output-item';
+
+                            const imgElement = document.createElement('img');
+                            imgElement.src = imageURL;
+                            imgElement.alt = `Converted Image ${index + 1}`;
+                            wrapper.appendChild(imgElement);
+
+                            const downloadBtn = document.createElement('a');
+                            downloadBtn.href = imageURL;
+                            downloadBtn.download = `converted-image-${index + 1}.${selectedFormat.split('/')[1]}`;
+                            downloadBtn.textContent = 'Download Image';
+                            downloadBtn.className = 'bulk-download-btn';
+                            wrapper.appendChild(downloadBtn);
+
+                            outputDiv.appendChild(wrapper);
+
+                            if (convertedImages.length > 2) {
+                                bulkDownloadBtn.style.display = 'inline-block';
+                            }
+                        }, selectedFormat);
+                    };
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        bulkDownloadBtn.addEventListener('click', () => {
+            const zip = new JSZip();
+            const folder = zip.folder("Converted Images");
+
+            const promises = convertedImages.map((image) => {
+                return fetch(image.url)
+                    .then(res => res.blob())
+                    .then(blob => {
+                        folder.file(image.name, blob);
+                    });
+            });
+
+            Promise.all(promises).then(() => {
+                zip.generateAsync({ type: "blob" }).then(content => {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(content);
+                    link.download = "converted-images.zip";
+                    link.click();
+                });
+            });
+        });
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Converter</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom right, #ffecd2, #fcb69f);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 750px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #ff6f61;
+            font-size: 2rem;
+        }
+
+        .file-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .file-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            object-fit: cover;
+        }
+
+        .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            padding: 5px;
+            font-size: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #ff6f61;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #e55c50;
+            transform: scale(1.05);
+        }
+
+        #convertAllBtn, #downloadAllBtn {
+            margin-top: 20px;
+            background-color: #007BFF;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #convertAllBtn:hover, #downloadAllBtn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Image Converter</h1>
+        <input type="file" id="imageInput" accept="image/*" multiple>
+        <ul class="file-list" id="fileList"></ul>
+        <div>
+            <label for="globalFormat">Choose format for all:</label>
+            <select id="globalFormat">
+                <option value="image/webp">WEBP</option>
+                <option value="image/png">PNG</option>
+                <option value="image/jpeg">JPG</option>
+            </select>
+        </div>
+        <button id="convertAllBtn">Convert All Images</button>
+        <button id="downloadAllBtn">Download All Images</button>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const fileList = document.getElementById('fileList');
+        const convertAllBtn = document.getElementById('convertAllBtn');
+        const downloadAllBtn = document.getElementById('downloadAllBtn');
+        const globalFormat = document.getElementById('globalFormat');
+        const images = [];
+        const convertedImages = [];
+
+        imageInput.addEventListener('change', () => {
+            fileList.innerHTML = '';
+            const files = imageInput.files;
+
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'file-item';
+
+                    const imagePreview = document.createElement('img');
+                    imagePreview.src = reader.result;
+
+                    const fileName = document.createElement('span');
+                    fileName.textContent = file.name;
+
+                    const actions = document.createElement('div');
+                    actions.className = 'file-actions';
+
+                    const formatSelect = document.createElement('select');
+                    formatSelect.innerHTML = `
+                        <option value="image/webp">WEBP</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPG</option>
+                    `;
+
+                    const convertBtn = document.createElement('button');
+                    convertBtn.textContent = 'Convert';
+
+                    convertBtn.addEventListener('click', () => {
+                        convertImage(reader.result, formatSelect.value, file.name, index);
+                    });
+
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.textContent = 'Delete';
+                    deleteBtn.style.backgroundColor = '#e74c3c';
+                    deleteBtn.addEventListener('click', () => {
+                        listItem.remove();
+                        const fileIndex = images.indexOf(file);
+                        if (fileIndex > -1) images.splice(fileIndex, 1);
+                        toggleButtons();
+                    });
+
+                    actions.appendChild(formatSelect);
+                    actions.appendChild(convertBtn);
+                    actions.appendChild(deleteBtn);
+
+                    listItem.appendChild(imagePreview);
+                    listItem.appendChild(fileName);
+                    listItem.appendChild(actions);
+
+                    fileList.appendChild(listItem);
+
+                    images.push(file);
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            toggleButtons();
+        });
+
+        function toggleButtons() {
+            const hasImages = images.length > 0;
+            convertAllBtn.style.display = hasImages ? 'block' : 'none';
+            downloadAllBtn.style.display = convertedImages.length > 0 ? 'block' : 'none';
+        }
+
+        function convertImage(imageData, format, fileName, index) {
+            const img = new Image();
+            img.src = imageData;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+
+                canvas.toBlob((blob) => {
+                    const convertedImage = {
+                        blob,
+                        name: `${fileName.split('.')[0]}.${format.split('/')[1]}`
+                    };
+                    convertedImages[index] = convertedImage;
+                    toggleButtons();
+                }, format);
+            };
+        }
+
+        convertAllBtn.addEventListener('click', () => {
+            images.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    convertImage(reader.result, globalFormat.value, file.name, index);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        downloadAllBtn.addEventListener('click', () => {
+            const zip = new JSZip();
+            const folder = zip.folder("Converted Images");
+
+            convertedImages.forEach((image) => {
+                if (image) {
+                    folder.file(image.name, image.blob);
+                }
+            });
+
+            zip.generateAsync({ type: "blob" }).then((content) => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                link.download = "converted-images.zip";
+                link.click();
+            });
+        });
+    </script>
+</body>
+</html>

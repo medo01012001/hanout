@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Mehdi Wahbi</title>
+  <meta name="description" content="Start a project with Mehdi Wahbi — graphic design, video editing, drawing and photography." />
+  <meta name="theme-color" content="#05070f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var l = localStorage.getItem("wm-lang") || "en", th = localStorage.getItem("wm-theme") || "dark";
+      document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      document.documentElement.dataset.theme = th;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261101b" />
+</head>
+<body data-page="contact">
+  <main>
+    <section class="page-hero contact">
+      <div class="contact__glow"></div>
+      <div class="container">
+        <span class="eyebrow intro-up">( 04 ) — Contact</span>
+        <h1 class="page-title">
+          <span class="line"><span class="word">Got a project?</span></span>
+          <span class="line"><span class="word grad">Let's talk.</span></span>
+        </h1>
+        <p class="page-lead intro-up">Tell me about your idea — I usually reply within 24 hours.</p>
+      </div>
+    </section>
+
+    <section class="section section--top-0">
+      <div class="container contact__grid">
+        <form class="form" id="contactForm">
+          <div class="form__row">
+            <label><span>Your name</span><input type="text" name="name" required placeholder="John Doe" /></label>
+            <label><span>Your email</span><input type="email" name="email" required placeholder="john@email.com" /></label>
+          </div>
+          <label><span>Service</span>
+            <select name="service">
+              <option>Graphic Design &amp; Branding</option>
+              <option>Social Media Visuals</option>
+              <option>Video Editing &amp; Motion</option>
+              <option>Drawing &amp; Illustration</option>
+              <option>Photography</option>
+              <option>Mobile Videography</option>
+            </select>
+          </label>
+          <label><span>Tell me about your project</span><textarea name="message" rows="5" required placeholder="Hi Mehdi, I need..."></textarea></label>
+          <button type="submit" class="btn magnetic" data-cursor="hover"><span>Send message</span></button>
+        </form>
+
+        <div class="contact__info">
+          <a data-whatsapp target="_blank" rel="noopener" class="contact__card" data-cursor="hover">
+            <small>WhatsApp</small><strong></strong>
+          </a>
+          <a data-email class="contact__card" data-cursor="hover">
+            <small>Email</small><strong></strong>
+          </a>
+          <div class="contact__card contact__card--static">
+            <small>Based in</small><strong>Témara, Morocco</strong>
+          </div>
+          <div class="socials" data-social></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js?v=20261101b"></script>
+  <script src="js/i18n.js?v=20261101b"></script>
+  <script src="js/main.js?v=20261101b"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehdi Wahbi — Graphic Designer & Video Editor</title>
+  <meta name="description" content="Mehdi Wahbi — Creative Graphic Designer, Video Editor & Animation Specialist based in Témara, Morocco." />
+  <meta name="theme-color" content="#05070f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var l = localStorage.getItem("wm-lang") || "en", th = localStorage.getItem("wm-theme") || "dark";
+      document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+      document.documentElement.dataset.theme = th;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261101b" />
+</head>
+<body data-page="index">
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <canvas class="hero__canvas" id="heroCanvas"></canvas>
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="hero__glow hero__glow--2"></div>
+
+      <div class="container hero__content">
+        <div class="hero__badge intro-up"><span class="dot"></span> Available for freelance projects</div>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">MEHDI</span></span>
+          <span class="line"><span class="word outline">WAHBI</span></span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__role intro-up">Creative <span class="rotator" id="rotator">Graphic Designer</span></p>
+          <p class="hero__desc intro-up">
+            Welcome to my gallery. I craft scroll‑stopping visuals, cinematic edits and illustrations
+            that help brands build their identity and grow their audience.
+          </p>
+          <div class="hero__ctas intro-up">
+            <a href="work.html" class="btn magnetic" data-cursor="hover"><span>Enter the gallery</span></a>
+            <a href="about.html" class="btn btn--ghost magnetic" data-cursor="hover"><span>Who am I?</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__meta">
+        <span>Témara, Morocco</span>
+        <span class="hero__scroll"><i></i> Scroll</span>
+        <span>Portfolio © 2026</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee__track" id="marquee">
+        <span>Graphic Design</span><i>✦</i>
+        <span>Video Editing</span><i>✦</i>
+        <span>Motion &amp; Animation</span><i>✦</i>
+        <span>Social Media Visuals</span><i>✦</i>
+        <span>Illustration</span><i>✦</i>
+        <span>Photography</span><i>✦</i>
+        <span>Branding</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- INTRO STATEMENT -->
+    <section class="section statement">
+      <div class="container statement__grid">
+        <span class="eyebrow">( Hello )</span>
+        <div>
+          <p class="statement__text split">I'm Mehdi — a graphic designer, video editor and artist. I design for screens, I draw on <em>paper &amp; pixels</em>, and I shoot photos and videos with nothing but a phone.</p>
+          <a href="about.html" class="link-arrow reveal-up" data-cursor="hover">More about me <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXHIBITION (horizontal) -->
+    <section class="exhibition" data-horizontal>
+      <div class="exhibition__inner">
+        <div class="container exhibition__head">
+          <div>
+            <span class="eyebrow">( The Exhibition )</span>
+            <h2 class="section-title">Selected <em>works</em></h2>
+          </div>
+          <p class="exhibition__hint">Scroll to walk through the gallery →</p>
+        </div>
+        <div class="h-track exhibition__track" id="exhibitionTrack"><!-- js --></div>
+      </div>
+    </section>
+
+    <!-- SERVICES TEASER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="eyebrow">( What I do )</span>
+            <h2 class="section-title split">Four rooms, <em>one eye</em></h2>
+          </div>
+          <a href="services.html" class="link-arrow" data-cursor="hover">All services <span>→</span></a>
+        </div>
+        <div class="disciplines">
+          <a href="work.html?cat=design" class="discipline" data-cursor="view" data-cursor-text="See">
+            <span>01</span><h3>Graphic Design<small>Branding, posts, carousels, print…</small></h3><img src="assets/work/arz-assurances/01.webp" alt="" loading="lazy" />
+          </a>
+          <a href="work.html?cat=videos" class="discipline discipline--soon" style="--soon:265" data-cursor="view" data-cursor-text="See">
+            <span>02</span><h3>Video<small>Reels, ads, motion, YouTube…</small></h3>
+          </a>
+          <a href="work.html?cat=art" class="discipline" data-cursor="view" data-cursor-text="See">
+            <span>03</span><h3>Art<small>On paper &amp; digital</small></h3><img src="my%20work/art/paper/IMG_20211001_172723_264.jpg" alt="" loading="lazy" />
+          </a>
+          <a href="work.html?cat=photos" class="discipline discipline--soon" style="--soon:35" data-cursor="view" data-cursor-text="See">
+            <span>04</span><h3>Photography<small>Shot by me</small></h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stats stats--big">
+          <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__plus">+</span><p>Years at Think Group</p></div>
+          <div class="stat"><span class="stat__num" data-count="10">0</span><span class="stat__plus">+</span><p>Creative tools mastered</p></div>
+          <div class="stat"><span class="stat__num" data-count="6">0</span><span class="stat__plus"></span><p>Creative services</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js?v=20261101b"></script>
+  <script src="js/i18n.js?v=20261101b"></script>
+  <script src="js/main.js?v=20261101b"></script>
+</body>
+</html>

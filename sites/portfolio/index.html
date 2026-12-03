@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W.MEHDI Studio — Mehdi Wahbi, Graphic Designer & Video Editor</title>
+  <meta name="description" content="Mehdi Wahbi — Graphic Designer, Video Editor and artist based in Témara, Morocco." />
+  <meta name="theme-color" content="#131312" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("wm2-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="index">
+  <main class="canvas" id="canvas">
+
+    <!-- COVER -->
+    <section class="board hero" data-layer="Cover">
+      <div class="kicker mono" data-intro><span>Mehdi Wahbi — Portfolio 2026</span><span>Graphic design · Video · Art</span><span>Témara, MA</span></div>
+
+      <svg class="hero__pen" viewBox="0 0 600 300" aria-hidden="true">
+        <path class="curve" d="M20 230 C 140 40, 260 40, 320 150 S 520 270, 580 60" />
+        <line x1="140" y1="40" x2="20" y2="230" /><line x1="260" y1="40" x2="320" y2="150" />
+        <line x1="520" y1="270" x2="580" y2="60" />
+        <rect x="14" y="224" width="12" height="12" /><rect x="314" y="144" width="12" height="12" /><rect x="574" y="54" width="12" height="12" />
+        <circle cx="140" cy="40" r="5" /><circle cx="260" cy="40" r="5" /><circle cx="520" cy="270" r="5" />
+      </svg>
+
+      <h1 class="display hero__title">
+        <span class="line"><span class="word">Mehdi</span></span>
+        <span class="line"><span class="word"><em>Wahbi</em></span></span>
+      </h1>
+
+      <div class="comment" data-select="Comment"><span class="comment__pin">M</span><div class="comment__bubble"><header><b>Mehdi Wahbi</b><small>now</small></header><p>Available for freelance projects — let's create something great together.</p></div></div>
+
+      <div class="hero__bottom">
+        <div data-intro>
+          <div class="hero__type is-selected" data-select="Text layer · role"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>
+            <span>Creative&nbsp;<b id="typed"></b></span><i class="caret"></i>
+          </div>
+          <p class="lead" style="margin-top:22px">I design scroll‑stopping visuals, edit videos that move, and draw on paper &amp; pixels — for brands that want to be seen.</p>
+        </div>
+        <div class="hero__ctas" data-intro>
+          <a href="work.html" class="btn">Explore my work</a>
+          <a href="about.html" class="btn btn--ghost">Who am I?</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="board board--ink timeline" data-layer="Timeline">
+      <div class="timeline__top">
+        <span class="mono">Sequence 01 — What I do</span>
+        <span class="timeline__tc" id="tc">00:00:00:00</span>
+      </div>
+      <div class="timeline__body">
+        <div class="timeline__scale"><span style="left:0">0s</span><span style="left:25%">15s</span><span style="left:50%">30s</span><span style="left:75%">45s</span></div>
+        <div class="track" data-main><span class="track__name">V2</span><div class="track__lane">
+          <div class="clip" style="--s:0;--w:24;--c:#25b4ec" data-label="Graphic Design & Branding">Graphic Design<small>logos · identity</small></div>
+          <div class="clip" style="--s:25;--w:24;--c:#dcff4f" data-label="Social Media Visuals">Social Media<small>posts · carousels</small></div>
+          <div class="clip" style="--s:50;--w:24;--c:#ff4d17" data-label="Video Editing & Motion">Video &amp; Motion<small>reels · ads · intros</small></div>
+          <div class="clip" style="--s:75;--w:25;--c:#7b5cff" data-label="Drawing — paper & digital">Drawing<small>paper · digital</small></div>
+        </div></div>
+        <div class="track"><span class="track__name">V1</span><div class="track__lane">
+          <div class="clip" style="--s:6;--w:30;--c:#f0ece4">Photo manipulation<small>compositing</small></div>
+          <div class="clip" style="--s:44;--w:22;--c:#f0ece4">Mobile videography<small>shot on phone</small></div>
+          <div class="clip" style="--s:70;--w:26;--c:#f0ece4">Photography<small>retouching</small></div>
+        </div></div>
+        <div class="track track--audio"><span class="track__name">A1</span><div class="track__lane">
+          <div class="clip" style="--s:0;--w:48"></div><div class="clip" style="--s:50;--w:50"></div>
+        </div></div>
+        <i class="playhead" id="playhead"></i>
+      </div>
+      <div class="timeline__foot"><span class="mono">Scroll to scrub the sequence</span><span>Now playing — <span class="timeline__now" id="nowPlaying">Graphic Design &amp; Branding</span></span></div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="board" data-layer="Selected works">
+      <div class="section-head">
+        <h2 class="h2">Selected <em>artboards</em></h2>
+        <a href="work.html" class="link">All files in my work/ →</a>
+      </div>
+      <div class="artboards" id="artboards"></div>
+    </section>
+
+    <!-- FOLDERS -->
+    <section class="board" data-layer="Folders">
+      <div class="section-head">
+        <h2 class="h2">Four <em>folders</em>, one eye</h2>
+        <span class="mono" style="color:var(--muted)">my work/</span>
+      </div>
+      <div class="folders">
+        <a href="work.html?cat=design" class="folder" data-cat="design" data-select="Folder · design/" data-reveal>
+          <div class="folder__shape" style="--c:#ff4d17"><div class="folder__peek"></div><div class="folder__front" style="--c:#ff4d17;color:#fff"><span data-count>—</span><h3>design/</h3></div></div>
+        </a>
+        <a href="work.html?cat=videos" class="folder" data-cat="videos" data-select="Folder · videos/" data-reveal>
+          <div class="folder__shape" style="--c:#7b5cff"><div class="folder__peek"></div><div class="folder__front" style="--c:#7b5cff;color:#fff"><span data-count>—</span><h3>videos/</h3></div></div>
+        </a>
+        <a href="work.html?cat=art" class="folder" data-cat="art" data-select="Folder · art/" data-reveal>
+          <div class="folder__shape" style="--c:#25b4ec"><div class="folder__peek"></div><div class="folder__front" style="--c:#25b4ec"><span data-count>—</span><h3>art/</h3></div></div>
+        </a>
+        <a href="work.html?cat=photos" class="folder" data-cat="photos" data-select="Folder · photos/" data-reveal>
+          <div class="folder__shape" style="--c:#dcff4f"><div class="folder__peek"></div><div class="folder__front" style="--c:#dcff4f"><span data-count>—</span><h3>photos/</h3></div></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="board board--lime" data-layer="Numbers">
+      <div class="stats">
+        <div class="stat" data-select="3+ years"><div class="stat__num"><span data-count="3">0</span><sup>+</sup></div><p>Years at Think Group</p></div>
+        <div class="stat" data-select="10+ tools"><div class="stat__num"><span data-count="10">0</span><sup>+</sup></div><p>Creative tools mastered</p></div>
+        <div class="stat" data-select="6 services"><div class="stat__num"><span data-count="6">0</span></div><p>Creative services</p></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="board board--hot cta" data-layer="Export">
+      <p class="mono">Ready when you are</p>
+      <h2 class="display">Have a project<br />in mind? <em>Let's talk.</em></h2>
+      <a href="contact.html" class="btn">Start a project</a>
+    </section>
+  </main>
+
+  <template id="props">
+    <dl class="props">
+      <dt>Name</dt><dd>Mehdi Wahbi</dd>
+      <dt>Role</dt><dd>Graphic Designer &amp; Video Editor</dd>
+      <dt>Based in</dt><dd>Témara, Morocco</dd>
+      <dt>Studio</dt><dd>Think Group (2023 →)</dd>
+      <dt>Status</dt><dd><i class="status-dot"></i>Available</dd>
+      <dt>Shortcut</dt><dd class="mono">B = brush · V = select</dd>
+    </dl>
+  </template>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

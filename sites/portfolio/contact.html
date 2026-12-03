@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — W.MEHDI Studio</title>
+  <meta name="description" content="Start a project with Mehdi Wahbi — graphic design, video editing, drawing and photography." />
+  <meta name="theme-color" content="#131312" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("wm2-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="contact">
+  <main class="canvas" id="canvas">
+
+    <section class="board" data-layer="Header">
+      <div class="kicker mono"><span>contact.wm</span><span>I usually reply within 24 hours</span></div>
+      <h1 class="display">Got a project?<br /><em>Let's talk.</em></h1>
+    </section>
+
+    <section class="board dialog" data-layer="Project brief">
+      <div class="dialog__bar"><i></i><i></i><i></i><span class="mono">New project brief</span></div>
+      <div class="dialog__body">
+        <form class="form" id="contactForm">
+          <label class="field"><span class="mono">Name</span><input type="text" name="name" required placeholder="John Doe" /></label>
+          <label class="field"><span class="mono">Email</span><input type="email" name="email" required placeholder="john@email.com" /></label>
+          <label class="field"><span class="mono">Preset</span>
+            <select name="service">
+              <option>Graphic Design &amp; Branding</option>
+              <option>Social Media Visuals</option>
+              <option>Video Editing &amp; Motion</option>
+              <option>Drawing &amp; Illustration</option>
+              <option>Photography</option>
+              <option>Mobile Videography</option>
+            </select>
+          </label>
+          <div class="field"><span class="mono">Formats</span>
+            <div class="formats">
+              <label><input type="checkbox" name="format" value="Social" /><span>Social</span></label>
+              <label><input type="checkbox" name="format" value="Print" /><span>Print</span></label>
+              <label><input type="checkbox" name="format" value="Video" /><span>Video</span></label>
+              <label><input type="checkbox" name="format" value="Web" /><span>Web</span></label>
+              <label><input type="checkbox" name="format" value="Art" /><span>Art</span></label>
+            </div>
+          </div>
+          <label class="field field--top"><span class="mono">Brief</span><textarea name="message" rows="6" required placeholder="Hi Mehdi, I need..."></textarea></label>
+          <div class="form__foot">
+            <a href="index.html" class="btn btn--ghost">Cancel</a>
+            <button type="submit" class="btn">Send brief →</button>
+          </div>
+        </form>
+        <div class="share" id="share"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="props">
+    <dl class="props">
+      <dt>Reply</dt><dd>Within 24 hours</dd>
+      <dt>Email</dt><dd>mehdiartwi@gmail.com</dd>
+      <dt>WhatsApp</dt><dd>+212 6 58 66 21 85</dd>
+      <dt>Based in</dt><dd>Témara, Morocco</dd>
+    </dl>
+  </template>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
